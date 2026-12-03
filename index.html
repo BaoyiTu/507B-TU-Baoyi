@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#fec5ce" />
+<meta name="description" content="屠宝仪 Baoyi Tu · 动态网页简历 —— 国际商务、数据分析与创意实践。" />
+<title>BAOYI TU · 动态简历</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+<style>
+/* ============ 基础与变量 ============ */
+:root{
+  --pink-50:#fff4f6;
+  --pink-100:#fec5ce;
+  --pink-400:#f8819b;
+  --amber:#dc9942;
+  --brown:#734025;
+  --ink:#4a2c1d;
+  --muted:#8a6a58;
+  --paper:#fffbf8;
+  --paper-2:#fff7f2;
+  --line:rgba(115,64,37,.14);
+  --shadow-sm:0 6px 24px rgba(115,64,37,.08);
+  --shadow-md:0 18px 50px rgba(115,64,37,.12);
+  --radius:20px;
+  --serif:"Playfair Display","Noto Serif SC",Georgia,"Songti SC",serif;
+  --sans:"DM Sans","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+::selection{background:var(--pink-100);color:var(--brown)}
+
+/* 背景纹理 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(760px 480px at 88% 4%,rgba(254,197,206,.38),transparent 62%),
+    radial-gradient(600px 420px at 4% 42%,rgba(220,153,66,.14),transparent 64%),
+    radial-gradient(700px 520px at 92% 82%,rgba(248,129,155,.16),transparent 66%);
+}
+
+/* ============ 顶部导航 ============ */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--pink-100),var(--pink-400),var(--amber));z-index:120;transition:width .1s linear}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);background:rgba(255,251,248,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:height .35s ease,box-shadow .35s ease,border-color .35s ease}
+.nav.scrolled{height:64px;box-shadow:var(--shadow-sm);border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.08em;color:var(--brown);font-size:14px}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--brown);color:var(--pink-100);font-family:var(--serif);font-size:19px;font-weight:700;line-height:1;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06)}
+.brand small{display:block;font-size:9px;font-weight:600;letter-spacing:.18em;color:var(--muted);line-height:1}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
+.nav-links a{position:relative;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.04em;padding:6px 0;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;border-radius:2px;background:var(--pink-400);transition:width .3s ease}
+.nav-links a:hover,.nav-links a.active{color:var(--brown)}
+.nav-links a.active::after,.nav-links a:hover::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.print-btn{border:1px solid var(--line);background:transparent;color:var(--brown);border-radius:999px;padding:8px 15px;font-size:12px;font-weight:600;transition:background .25s,border-color .25s,transform .25s}
+.print-btn:hover{background:var(--pink-50);border-color:var(--pink-100);transform:translateY(-2px)}
+.menu-btn{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--paper);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-btn span{width:17px;height:2px;background:var(--brown);border-radius:2px;transition:transform .3s,opacity .3s}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ 通用版式 ============ */
+.wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+section{padding:clamp(76px,10vw,132px) 0}
+.section-head{margin-bottom:clamp(36px,5vw,62px);max-width:720px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--pink-400);margin-bottom:14px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--pink-400);border-radius:2px}
+.section-title{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.15;color:var(--brown);margin:0 0 14px;font-weight:700;letter-spacing:-.02em}
+.section-title em{font-style:italic;color:var(--pink-400)}
+.section-sub{color:var(--muted);font-size:15px;max-width:600px;margin:0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ 首屏 ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-top:120px;padding-bottom:96px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:clamp(36px,6vw,90px);align-items:center;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--brown);background:rgba(254,197,206,.42);border:1px solid var(--pink-100);padding:8px 15px;border-radius:999px;margin-bottom:26px}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--pink-400);box-shadow:0 0 0 0 rgba(248,129,155,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(248,129,155,0)}100%{box-shadow:0 0 0 0 rgba(248,129,155,0)}}
+.hero h1{font-family:var(--serif);font-size:clamp(52px,7.2vw,92px);line-height:1.06;letter-spacing:-.035em;color:var(--brown);margin:0 0 24px;font-weight:700}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:block;animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+.hero h1 em{font-style:italic;color:var(--pink-400);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:2px;right:2px;bottom:4px;height:10px;background:rgba(254,197,206,.55);z-index:-1;border-radius:40%;transform:rotate(-1deg)}
+@keyframes riseIn{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+.hero-intro{max-width:540px;color:var(--muted);font-size:16px;margin:0 0 34px;line-height:1.9}
+.hero-intro strong{color:var(--brown);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 24px;font-size:14px;font-weight:600;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s;border:1px solid transparent}
+.btn-primary{background:var(--brown);color:#fff8f4;box-shadow:0 10px 26px rgba(115,64,37,.22)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(115,64,37,.3)}
+.btn-primary .arrow{transition:transform .3s}
+.btn-primary:hover .arrow{transform:translateX(4px)}
+.btn-ghost{background:rgba(255,255,255,.6);border-color:var(--line);color:var(--brown)}
+.btn-ghost:hover{transform:translateY(-3px);background:#fff;border-color:var(--pink-100)}
+
+/* 首屏右侧视觉 */
+.hero-art{position:relative;height:min(560px,68vw);min-height:400px;display:grid;place-items:center}
+.blob{position:absolute;border-radius:46% 54% 60% 40%/52% 44% 56% 48%;animation:float 9s ease-in-out infinite}
+.blob-1{width:min(92%,420px);aspect-ratio:1;background:linear-gradient(145deg,var(--pink-100),var(--pink-400));opacity:.72;top:2%;right:-2%;animation-delay:-1s}
+.blob-2{width:min(72%,320px);aspect-ratio:1;background:linear-gradient(145deg,var(--amber),#f4bf7b);opacity:.42;bottom:-4%;left:-6%;animation-delay:-4s;animation-duration:11s}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-14px,-22px) rotate(7deg)}}
+.art-card{position:relative;z-index:2;width:min(78%,340px);background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow-md);border-radius:24px;padding:28px;transform:rotate(-3deg);animation:tilt 8s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(1.5deg)}}
+.art-card .card-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--muted);margin-bottom:22px}
+.art-card .card-top span:last-child{color:var(--pink-400)}
+.art-lines{display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+.art-lines i{height:8px;border-radius:8px;background:linear-gradient(90deg,rgba(115,64,37,.2),rgba(115,64,37,.05));display:block}
+.art-lines i:nth-child(1){width:88%}.art-lines i:nth-child(2){width:66%}.art-lines i:nth-child(3){width:76%}.art-lines i:nth-child(4){width:44%}
+.art-chip{display:inline-block;background:var(--pink-50);border:1px solid var(--pink-100);border-radius:999px;padding:7px 13px;font-size:11px;font-weight:600;color:var(--brown)}
+.art-stamp{position:absolute;z-index:3;right:0;bottom:9%;width:118px;height:118px;border-radius:50%;border:2px dashed var(--brown);display:grid;place-items:center;text-align:center;transform:rotate(13deg);background:rgba(255,251,248,.82);animation:spinSlow 26s linear infinite}
+.art-stamp span{font-family:var(--serif);font-size:11px;line-height:1.5;color:var(--brown);font-weight:600;animation:spinSlow 26s linear infinite reverse}
+@keyframes spinSlow{to{transform:rotate(373deg)}}
+.hero-mini-duck{position:absolute;z-index:4;left:2%;top:12%;width:78px;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+
+/* 数据条 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(58px,8vw,96px)}
+.stat{padding:26px 20px 26px 0;position:relative}
+.stat+.stat{padding-left:28px;border-left:1px solid var(--line)}
+.stat-label{font-size:10px;letter-spacing:.18em;font-weight:700;color:var(--pink-400);text-transform:uppercase;margin-bottom:8px}
+.stat-value{font-family:var(--serif);font-size:clamp(16px,1.7vw,21px);color:var(--brown);font-weight:600;line-height:1.35}
+.scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--pink-400),transparent);animation:scrollLine 2s ease-in-out infinite}
+@keyframes scrollLine{0%,100%{opacity:.35;transform:scaleY(.6);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}}
+
+/* ============ 关于 ============ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.about-lead{font-family:var(--serif);font-size:clamp(23px,2.8vw,32px);line-height:1.6;color:var(--brown);margin:0 0 22px;font-weight:600}
+.about-lead em{font-style:italic;color:var(--pink-400)}
+.about-text p{color:var(--muted);font-size:15px;margin:0 0 16px;line-height:1.95}
+.about-text p strong{color:var(--ink);font-weight:600}
+.tag-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.tag{font-size:11px;font-weight:600;color:var(--brown);background:var(--pink-50);border:1px solid var(--pink-100);border-radius:999px;padding:7px 14px;transition:transform .25s,background .25s}
+.tag:hover{transform:translateY(-3px);background:var(--pink-100)}
+.fact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,34px);box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.fact-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--pink-100),var(--pink-400),var(--amber))}
+.fact-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}
+.fact-item:last-child{border-bottom:0;padding-bottom:0}
+.fact-item:first-child{padding-top:4px}
+.fact-num{font-family:var(--serif);font-size:22px;color:var(--pink-400);min-width:34px;line-height:1.2}
+.fact-body b{display:block;font-size:14px;color:var(--brown);margin-bottom:2px}
+.fact-body span{font-size:13px;color:var(--muted)}
+
+/* ============ 技能 ============ */
+.skills-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,70px)}
+.skill-intro{color:var(--muted);font-size:15px;margin:-8px 0 30px;max-width:520px}
+.skill{margin-bottom:26px}
+.skill-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.skill-name{font-size:14px;font-weight:600;color:var(--brown)}
+.skill-val{font-family:var(--serif);font-size:15px;color:var(--pink-400);font-weight:700}
+.skill-track{height:8px;border-radius:99px;background:rgba(115,64,37,.09);overflow:hidden}
+.skill-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink-100),var(--pink-400));transition:width 1.35s cubic-bezier(.2,.8,.2,1)}
+.skill:nth-child(2n) .skill-fill{background:linear-gradient(90deg,#f6d3a6,var(--amber))}
+.award{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,rgba(254,197,206,.35),rgba(220,153,66,.18));border:1px solid var(--pink-100);border-radius:16px;padding:18px 20px;margin-top:8px}
+.award-icon{width:42px;height:42px;flex:none;border-radius:12px;background:var(--brown);color:var(--pink-100);display:grid;place-items:center;font-size:20px}
+.award b{display:block;font-size:14px;color:var(--brown)}
+.award span{font-size:12px;color:var(--muted)}
+.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .35s,box-shadow .35s,border-color .35s;position:relative;overflow:hidden}
+.tool::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:var(--pink-50);right:-30px;bottom:-40px;transition:transform .4s}
+.tool:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--pink-100)}
+.tool:hover::after{transform:scale(1.5)}
+.tool-ico{font-size:22px;margin-bottom:12px;display:block;position:relative;z-index:1}
+.tool h4{margin:0 0 6px;font-size:14px;color:var(--brown);position:relative;z-index:1}
+.tool p{margin:0;font-size:12px;color:var(--muted);line-height:1.7;position:relative;z-index:1}
+
+/* ============ 经历时间线 ============ */
+.timeline{position:relative;padding-left:clamp(26px,4vw,46px)}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--pink-100),var(--amber),transparent)}
+.time-item{position:relative;padding-bottom:clamp(34px,4vw,52px)}
+.time-item:last-child{padding-bottom:0}
+.time-item::before{content:"";position:absolute;left:calc(-1 * clamp(26px,4vw,46px) + 4px);top:8px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--pink-400);box-shadow:0 0 0 5px rgba(254,197,206,.35);transition:transform .4s}
+.time-item:hover::before{transform:scale(1.25)}
+.time-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:9px}
+.time-date{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--pink-400);background:var(--pink-50);border-radius:999px;padding:5px 12px}
+.time-type{font-size:11px;color:var(--muted);letter-spacing:.06em}
+.time-title{font-family:var(--serif);font-size:clamp(20px,2.4vw,27px);color:var(--brown);margin:0 0 10px;font-weight:600;line-height:1.4}
+.time-title small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0}
+.time-desc{color:var(--muted);font-size:14px;line-height:1.9;margin:0;max-width:760px}
+.time-desc+.time-desc{margin-top:4px}
+.time-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.time-tags span{font-size:11px;font-weight:600;color:var(--brown);background:rgba(220,153,66,.12);border:1px solid rgba(220,153,66,.2);padding:5px 11px;border-radius:8px}
+
+/* ============ 项目 ============ */
+.projects-grid{display:grid;grid-template-columns:1fr;gap:clamp(22px,3vw,34px)}
+.project-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .4s,box-shadow .4s}
+.project-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.project-body{padding:clamp(24px,3.4vw,42px)}
+.project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:14px}
+.project-title{font-family:var(--serif);font-size:clamp(25px,3.2vw,36px);line-height:1.25;color:var(--brown);margin:0;font-weight:700}
+.project-title em{font-style:italic;color:var(--pink-400)}
+.project-desc{color:var(--muted);font-size:14px;line-height:1.9;max-width:760px;margin:0 0 18px}
+.project-tags{display:flex;flex-wrap:wrap;gap:8px}
+.project-tags span{font-size:11px;font-weight:600;color:var(--brown);border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:6px 13px}
+.project-index{font-family:var(--serif);font-size:clamp(40px,6vw,72px);line-height:.9;color:rgba(254,197,206,.7);font-weight:700;user-select:none}
+
+/* 论文项目视觉 */
+.research-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.research-cell{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.research-cell b{display:block;font-family:var(--serif);font-size:19px;color:var(--amber);margin-bottom:4px}
+.research-cell span{font-size:12px;color:var(--muted)}
+
+/* 游戏窗口 */
+.game-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(24px,3vw,40px);align-items:start;margin-top:28px}
+.game-window{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d1b24;box-shadow:0 22px 50px rgba(115,64,37,.18)}
+.window-bar{height:38px;background:#f7f0ea;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line)}
+.window-bar i{width:9px;height:9px;border-radius:50%;background:var(--pink-100)}
+.window-bar i:nth-child(2){background:var(--amber)}
+.window-bar i:nth-child(3){background:#b9cdb0}
+.window-bar span{font-size:10px;letter-spacing:.12em;color:var(--muted);margin-left:8px;font-weight:600}
+.window-bar a{margin-left:auto;font-size:11px;color:var(--brown);font-weight:600;display:flex;align-items:center;gap:5px}
+.window-bar a:hover{color:var(--pink-400)}
+.game-frame{position:relative;aspect-ratio:16/10;min-height:380px;background:linear-gradient(180deg,#c9e7eb,#8fc0cb)}
+.game-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.game-loading{position:absolute;inset:0;display:grid;place-items:center;color:#42616b;font-size:12px;letter-spacing:.16em;font-weight:600;gap:12px;background:linear-gradient(180deg,#d7ecf0,#a8d2d8)}
+.game-loading .spinner{width:28px;height:28px;border:3px solid rgba(115,64,37,.18);border-top-color:var(--brown);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.howto h4{font-family:var(--serif);font-size:18px;color:var(--brown);margin:0 0 14px}
+.howto ol{list-style:none;counter-reset:step;margin:0;padding:0}
+.howto li{counter-increment:step;position:relative;padding:0 0 18px 42px;font-size:13px;color:var(--muted);line-height:1.7}
+.howto li::before{content:counter(step);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:9px;background:var(--pink-50);border:1px solid var(--pink-100);color:var(--pink-400);font-weight:700;font-size:12px;display:grid;place-items:center}
+.howto li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:4px;width:1px;background:var(--line)}
+.howto li b{display:block;color:var(--brown);font-size:13px;margin-bottom:2px}
+.key{display:inline-block;font-family:"DM Sans",monospace;font-size:10px;font-weight:700;background:var(--brown);color:var(--pink-100);border-radius:5px;padding:2px 6px;margin:0 2px}
+.tech-line{border-top:1px solid var(--line);padding-top:16px;margin-top:2px;font-size:11px;color:var(--muted);letter-spacing:.05em}
+.tech-line b{color:var(--brown)}
+
+/* 鸭子项目 */
+.duck-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,3vw,40px);align-items:center;margin-top:28px}
+.duck-stage{position:relative;aspect-ratio:1.28;min-height:270px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#fff1f4,#fbdccd 62%,#f7c9a0);border:1px solid var(--pink-100);display:grid;place-items:center}
+.duck-stage::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 18px,transparent 18px 36px);mask-image:linear-gradient(transparent,#000);opacity:.6}
+.duck-stage::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1px dashed rgba(115,64,37,.18);top:-90px;right:-70px}
+.glass{position:relative;width:min(48%,205px);height:62%;margin-top:14%;border:3px solid rgba(255,255,255,.85);border-top:0;border-radius:8px 8px 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(248,129,155,.3));box-shadow:inset 0 -12px 24px rgba(220,153,66,.18),0 16px 30px rgba(115,64,37,.14);backdrop-filter:blur(2px)}
+.glass::before{content:"";position:absolute;left:8%;right:8%;top:16%;bottom:4%;border-radius:4px 4px 34px 34px;background:linear-gradient(180deg,rgba(254,197,206,.5),rgba(220,153,66,.45))}
+.straw{position:absolute;width:8px;height:58%;top:-32%;left:58%;background:repeating-linear-gradient(45deg,var(--pink-400) 0 8px,#fff 8px 16px);border-radius:5px;transform:rotate(9deg);z-index:3}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.65);animation:rise 4.5s ease-in infinite;bottom:10%}
+.bubble.b1{width:11px;height:11px;left:24%;animation-delay:0s}
+.bubble.b2{width:7px;height:7px;left:62%;animation-delay:1.4s}
+.bubble.b3{width:14px;height:14px;left:42%;animation-delay:2.8s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-150px);opacity:0}}
+.rubber-duck{position:absolute;z-index:4;top:20%;left:50%;width:104px;height:104px;transform:translateX(-50%);animation:duckBob 3.2s ease-in-out infinite}
+@keyframes duckBob{0%,100%{transform:translate(-50%,0) rotate(-3deg)}50%{transform:translate(-50%,-11px) rotate(3deg)}}
+.duck-body{position:absolute;bottom:6px;left:8px;width:86px;height:52px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#f6c77d,var(--amber) 70%);box-shadow:inset -8px -8px 14px rgba(115,64,37,.16)}
+.duck-body::after{content:"";position:absolute;width:40px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.5);right:5px;top:8px;transform:rotate(-12deg)}
+.duck-head{position:absolute;top:4px;left:22px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f8cf8b,var(--amber) 72%);box-shadow:inset -5px -6px 10px rgba(115,64,37,.14)}
+.duck-beak{position:absolute;top:24px;left:6px;width:24px;height:13px;background:linear-gradient(180deg,#f9a2a8,var(--pink-400));clip-path:polygon(0 0,100% 22%,100% 78%,0 100%);border-radius:4px}
+.duck-eye{position:absolute;top:18px;left:40px;width:7px;height:7px;border-radius:50%;background:var(--brown);box-shadow:1px 1px 0 rgba(255,255,255,.7) inset}
+.duck-cheek{position:absolute;top:30px;left:27px;width:12px;height:7px;border-radius:50%;background:rgba(248,129,155,.5)}
+.duck-caption{position:absolute;bottom:14px;left:16px;font-size:10px;letter-spacing:.14em;color:var(--brown);font-weight:700;opacity:.7}
+.duck-info h4{font-family:var(--serif);font-size:21px;color:var(--brown);margin:0 0 12px}
+.duck-info p{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 14px}
+.duck-embed{border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#d7ecf0;position:relative;aspect-ratio:16/10}
+.duck-embed iframe{width:100%;height:100%;border:0;display:block}
+.credit{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+.credit a{color:var(--pink-400);font-weight:600;border-bottom:1px solid currentColor}
+.credit a:hover{color:var(--brown)}
+
+/* ============ 联系 ============ */
+.contact{position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;left:50%;top:50%;width:min(900px,110vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(254,197,206,.4),transparent 66%);pointer-events:none}
+.contact-inner{position:relative;text-align:center;max-width:760px;margin-inline:auto}
+.contact-title{font-family:var(--serif);font-size:clamp(45px,7vw,82px);line-height:1.1;color:var(--brown);margin:0 0 18px;letter-spacing:-.03em}
+.contact-title em{font-style:italic;color:var(--pink-400)}
+.contact-desc{color:var(--muted);font-size:15px;margin:0 0 40px}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.contact-card{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 24px;min-width:270px;text-align:left;box-shadow:var(--shadow-sm);transition:transform .35s,box-shadow .35s,border-color .35s}
+.contact-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--pink-100)}
+.contact-icon{width:42px;height:42px;border-radius:12px;background:var(--pink-50);color:var(--pink-400);display:grid;place-items:center;font-size:18px;flex:none}
+.contact-card b{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.contact-card span{font-size:14px;font-weight:600;color:var(--brown)}
+.copy-btn{margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:10px;font-weight:700;color:var(--muted);transition:background .25s,color .25s}
+.copy-btn:hover{background:var(--pink-50);color:var(--brown)}
+.footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);padding:26px 0 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:600}
+
+/* 回到顶部 */
+.to-top{position:fixed;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;background:var(--brown);color:var(--pink-100);border:0;display:grid;place-items:center;font-size:18px;box-shadow:0 10px 24px rgba(115,64,37,.28);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s;z-index:90}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{transform:translateY(-4px)}
+
+/* ============ 响应式 ============ */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-art{height:380px;min-height:0;order:-1}
+  .art-card{width:min(60%,290px)}
+  .about-grid,.skills-layout,.game-layout,.duck-layout{grid-template-columns:1fr}
+  .hero{padding-top:130px}
+  .scroll-hint{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .stat:nth-child(4){border-top:1px solid var(--line)}
+}
+@media(max-width:720px){
+  .wrap{width:min(100% - 36px,1160px)}
+  .nav-links{position:fixed;inset:64px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:rgba(255,251,248,.97);backdrop-filter:blur(18px);padding:10px 20px 22px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);transform:translateY(-130%);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
+  .nav-links a{padding:14px 4px;border-bottom:1px dashed var(--line);font-size:14px}
+  .nav-links a::after{display:none}
+  .menu-btn{display:flex}
+  .print-btn{display:none}
+  .hero{min-height:auto;padding-top:112px;padding-bottom:70px}
+  .hero-art{height:310px}
+  .art-card{width:min(66%,240px);padding:20px}
+  .art-stamp{width:92px;height:92px;bottom:4%}
+  .hero-mini-duck{width:60px;left:0;top:6%}
+  .hero h1{font-size:clamp(46px,12vw,64px)}
+  .stats{margin-top:56px}
+  .stat{padding:20px 10px 20px 0}
+  .stat+.stat{padding-left:16px}
+  .tool-grid{grid-template-columns:1fr 1fr}
+  .research-strip{grid-template-columns:1fr}
+  .game-frame{min-height:300px;aspect-ratio:4/3}
+  .duck-stage{min-height:240px}
+  .contact-links{flex-direction:column;align-items:stretch}
+  .contact-card{min-width:0;width:100%}
+}
+@media(max-width:420px){
+  .tool-grid{grid-template-columns:1fr}
+  .hero-art{height:260px}
+  .art-card{width:72%}
+  .hero h1{font-size:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* 打印样式 */
+@media print{
+  .nav,.to-top,.scroll-progress,.hero-art,.scroll-hint,.game-window,.duck-embed,.copy-btn{display:none!important}
+  body{background:#fff;color:#000}
+  section{padding:24px 0;break-inside:avoid}
+  .reveal{opacity:1;transform:none}
+  .hero{min-height:0;padding:20px 0}
+  .stats,.timeline,.project-card{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="progress"></div>
+
+<!-- ============ 导航 ============ -->
+<nav class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="返回首页">
+    <span class="brand-mark">T</span>
+    <span>BAOYI TU<small>DYNAMIC RESUME</small></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">关于</a>
+    <a href="#skills">技能</a>
+    <a href="#experience">经历</a>
+    <a href="#projects">项目</a>
+    <a href="#contact">联系</a>
+  </div>
+  <div class="nav-cta">
+    <button class="print-btn" id="printBtn" type="button">打印简历 ↗</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ============ 首屏 ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow reveal"><span class="pulse"></span>OPEN TO OPPORTUNITIES · CLASS OF 2026</span>
+        <h1>
+          <span class="line"><span>把复杂的事，</span></span>
+          <span class="line"><span><em>做简单。</em></span></span>
+        </h1>
+        <p class="hero-intro reveal" style="--d:220ms">
+          你好，我是 <strong>屠宝仪（Baoyi Tu）</strong>，中南林业科技大学国际商务专业 2026 届毕业生。
+          擅长整理复杂信息、撰写规范文书，并从数据与市场中提炼清晰结论。
+        </p>
+        <div class="hero-actions reveal" style="--d:340ms">
+          <a class="btn btn-primary" href="#projects">浏览项目 <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#contact">联系我 ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" style="--d:180ms">
+        <span class="blob blob-1" data-parallax="0.02"></span>
+        <span class="blob blob-2" data-parallax="0.035"></span>
+        <div class="art-card" data-parallax="0.015">
+          <div class="card-top"><span>PROFILE / 001</span><span>● AVAILABLE</span></div>
+          <div class="art-lines"><i></i><i></i><i></i><i></i></div>
+          <span class="art-chip">国际商务 × 数据分析 × 创意实践</span>
+        </div>
+        <svg class="hero-mini-duck" viewBox="0 0 100 100" aria-hidden="true">
+          <ellipse cx="48" cy="70" rx="36" ry="21" fill="#dc9942"/>
+          <circle cx="60" cy="42" r="23" fill="#e8a94f"/>
+          <path d="M37 43 L17 49 L37 57 Z" fill="#f8819b"/>
+          <circle cx="67" cy="37" r="3.4" fill="#734025"/>
+          <ellipse cx="52" cy="49" rx="6" ry="3.5" fill="#f8819b" opacity=".55"/>
+        </svg>
+        <div class="art-stamp"><span>BAOYI<br />TU · 2026</span></div>
+      </div>
+    </div>
+
+    <div class="stats reveal" style="--d:420ms">
+      <div class="stat"><div class="stat-label">Education</div><div class="stat-value">中南林业科技大学 · 2026</div></div>
+      <div class="stat"><div class="stat-label">Focus</div><div class="stat-value">国际商务 / 涉外事务</div></div>
+      <div class="stat"><div class="stat-label">Experience</div><div class="stat-value">4 段实习与实践</div></div>
+      <div class="stat"><div class="stat-label">Now</div><div class="stat-value">寻找职业机会</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><i></i></div>
+</header>
+
+<!-- ============ 关于 ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">01 / About me</span>
+      <h2 class="section-title">认真生活，<em>细致做事。</em></h2>
+      <p class="section-sub">把规范、数据与真实业务场景组织成可靠的工作成果。</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal" style="--d:90ms">
+        <p class="about-lead">我的优势，是把<em>规范、数据与业务场景</em>组织成清晰、可交付的成果。</p>
+        <p>2022 级国际商务专业学生，系统学习国际贸易实务、国际商法、商务英语、商务数据分析、国际金融、国际商务谈判等课程。重视信息准确性，也能快速理解陌生领域中的流程与规则。</p>
+        <p>除商务与数据工作外，我熟练使用 <strong>Photoshop</strong> 制作推文插图、比赛海报与电商产品展示图，涵盖封面制作、修图调色与复杂蒙版；也掌握<strong>视频剪辑</strong>，能够独立完成短视频的剪辑、发布与基础运营。</p>
+        <div class="tag-row">
+          <span class="tag">细致严谨</span><span class="tag">数据敏感</span><span class="tag">规范文书</span>
+          <span class="tag">跨场景协作</span><span class="tag">视觉表达</span>
+        </div>
+      </div>
+      <div class="fact-card reveal" style="--d:180ms">
+        <div class="fact-item"><div class="fact-num">01</div><div class="fact-body"><b>专业根基</b><span>国际商务学士 · 国际贸易 / 金融 / 数据分析</span></div></div>
+        <div class="fact-item"><div class="fact-num">02</div><div class="fact-body"><b>实务经验</b><span>贸易、金融、银行与涉外公证四类场景</span></div></div>
+        <div class="fact-item"><div class="fact-num">03</div><div class="fact-body"><b>语言能力</b><span>IELTS 5.5 · CET-4 450 · 商务英语写作</span></div></div>
+        <div class="fact-item"><div class="fact-num">04</div><div class="fact-body"><b>创作实践</b><span>Photoshop 视觉设计 · 短视频剪辑 · Web 交互</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 技能 ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">02 / Skills</span>
+      <h2 class="section-title">专业能力，<em>看得见。</em></h2>
+    </div>
+    <div class="skills-layout">
+      <div class="reveal">
+        <p class="skill-intro">重视信息准确性，也愿意把新领域里的流程与规则快速学明白。下面是我在商务实务中的核心能力。</p>
+        <div class="skill" data-value="88"><div class="skill-top"><span class="skill-name">涉外文书 / 规范校对</span><span class="skill-val">88</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
+        <div class="skill" data-value="90"><div class="skill-top"><span class="skill-name">出口贸易研究</span><span class="skill-val">90</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
+        <div class="skill" data-value="82"><div class="skill-top"><span class="skill-name">Excel / 商务数据分析</span><span class="skill-val">82</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
+        <div class="skill" data-value="80"><div class="skill-top"><span class="skill-name">档案管理 / 信息系统</span><span class="skill-val">80</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
+        <div class="award"><div class="award-icon">✦</div><div><b>跨境电商数据分析 · 三等奖</b><span>2024 年 10 月</span></div></div>
+      </div>
+      <div class="tool-grid reveal" style="--d:120ms">
+        <div class="tool"><span class="tool-ico">◈</span><h4>Photoshop 视觉设计</h4><p>推文插图、比赛海报、电商展示图；封面制作、修图调色与复杂蒙版。</p></div>
+        <div class="tool"><span class="tool-ico">▷</span><h4>短视频剪辑</h4><p>独立完成短视频剪辑、映射与发布，理解内容传播节奏。</p></div>
+        <div class="tool"><span class="tool-ico">▦</span><h4>计算机二级</h4><p>熟练使用办公软件进行数据处理、文档排版与信息整理。</p></div>
+        <div class="tool"><span class="tool-ico">A</span><h4>语言能力</h4><p>IELTS 5.5 · CET-4 450；可胜任商务英语文书与涉外沟通。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 经历 ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">03 / Experience</span>
+      <h2 class="section-title">教育 & <em>实习经历。</em></h2>
+      <p class="section-sub">从校园到真实职场，在四类不同的业务场景中积累经验。</p>
+    </div>
+    <div class="timeline">
+      <div class="time-item reveal">
+        <div class="time-meta"><span class="time-date">2022.09 — 2026.06</span><span class="time-type">教育经历 · 湖南</span></div>
+        <h3 class="time-title">中南林业科技大学 <small>国际商务 · 管理学学士</small></h3>
+        <p class="time-desc">主修课程：国际贸易实务、国际商法、商务英语、商务数据分析、国际金融、国际商务谈判、国际经济学、报关实务、国际货运代理事务等。</p>
+        <div class="time-tags"><span>国际商务</span><span>数据分析</span><span>涉外业务</span></div>
+      </div>
+      <div class="time-item reveal">
+        <div class="time-meta"><span class="time-date">2023.12 — 2024.03</span><span class="time-type">实习 · 珠海</span></div>
+        <h3 class="time-title">珠海讯鸣国际贸易有限公司 <small>产品助理</small></h3>
+        <p class="time-desc">协助产品经理收集、整理与分析产品信息，包括规格、价格与市场趋势；维护并更新产品数据库，确保信息准确与及时。</p>
+        <p class="time-desc">提升了信息收集分析、数据库维护与更新能力，培养了市场洞察与数据管理意识。</p>
+        <div class="time-tags"><span>信息处理</span><span>数据库维护</span><span>市场洞察</span></div>
+      </div>
+      <div class="time-item reveal">
+        <div class="time-meta"><span class="time-date">2023.12 — 2024.01 · 2024.05 — 2024.08</span><span class="time-type">实习 · 珠海</span></div>
+        <h3 class="time-title">珠海华子金融服务有限公司 <small>金融数据分析</small></h3>
+        <p class="time-desc">负责监控与管理公司日常现金流，编制资金计划，保障资金安全与使用效率；协助银行账户管理、资金划转与外汇交易，优化资金配置。</p>
+        <p class="time-desc">学习预测资金流动与编制资金计划，提升了财务操作能力，理解资金配置优化对财务效率的影响。</p>
+        <div class="time-tags"><span>现金流管理</span><span>外汇交易</span><span>资金计划</span></div>
+      </div>
+      <div class="time-item reveal">
+        <div class="time-meta"><span class="time-date">2025.02 — 2025.03</span><span class="time-type">实习 · 银行</span></div>
+        <h3 class="time-title">中国光大银行 <small>金融助理</small></h3>
+        <p class="time-desc">学习并协助办理个人及公司存、取款与转账等基础业务；协助银行卡开户、挂失与补办操作，整理归档业务凭证，确保信息完整准确。</p>
+        <div class="time-tags"><span>银行业务</span><span>客户服务</span><span>凭证归档</span></div>
+      </div>
+      <div class="time-item reveal">
+        <div class="time-meta"><span class="time-date">2025.06 — 2025.08</span><span class="time-type">毕业实习 · 银川</span></div>
+        <h3 class="time-title">银川市国安公证处 <small>副主任助理</small></h3>
+        <p class="time-desc">参与中信资产管理公司不良资产的清点、盘点与清算工作；协助主任出席招投标现场，并处理日常事务。</p>
+        <p class="time-desc">接触涉外公证文书与商业文件的公证认证流程，理解公证在交易与资产处置中的作用。</p>
+        <div class="time-tags"><span>涉外公证</span><span>资产核验</span><span>现场协作</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 项目 ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">04 / Selected works</span>
+      <h2 class="section-title">项目与<em>作品展示。</em></h2>
+      <p class="section-sub">数据研究、交互游戏与三维动画 —— 三个不同方向的实践。</p>
+    </div>
+
+    <div class="projects-grid">
+      <!-- 项目 1：毕业论文 -->
+      <article class="project-card reveal">
+        <div class="project-body">
+          <div class="project-head">
+            <div><span class="kicker">本科毕业论文 · 2026</span><h3 class="project-title">宁夏枸杞类产品<br /><em>出口竞争力分析</em></h3></div>
+            <div class="project-index">01</div>
+          </div>
+          <p class="project-desc">基于出口贸易现状、竞争力指数与波特钻石模型，分析宁夏枸杞的产业优势、贸易壁垒与品牌国际化路径，并提出针对性对策。</p>
+          <div class="research-strip">
+            <div class="research-cell"><b>钻石模型</b><span>产业竞争力分析框架</span></div>
+            <div class="research-cell"><b>贸易壁垒</b><span>识别出口制约因素</span></div>
+            <div class="research-cell"><b>品牌国际化</b><span>探索出海路径与对策</span></div>
+          </div>
+          <div class="project-tags"><span>出口贸易</span><span>竞争力指数</span><span>对策研究</span></div>
+        </div>
+      </article>
+
+      <!-- 项目 2：小游戏 -->
+      <article class="project-card reveal" style="--d:90ms">
+        <div class="project-body">
+          <div class="project-head">
+            <div><span class="kicker">交互作品 · 游戏开发</span><h3 class="project-title">潮汐号 · <em>海上垂钓</em></h3></div>
+            <div class="project-index">02</div>
+          </div>
+          <p class="project-desc">一款以海上垂钓为主题的第一人称 3D 小游戏。登上潮汐号，在无边海面上抛竿，等待深海来客咬钩，在张力与节奏中收获惊喜。下方可以直接游玩。</p>
+          <div class="game-layout">
+            <div class="game-window">
+              <div class="window-bar"><i></i><i></i><i></i><span>潮汐号 / OPEN WATER · 01</span><a href="game/index.html" target="_blank" rel="noopener">全屏游玩 ↗</a></div>
+              <div class="game-frame">
+                <div class="game-loading" id="gameLoading"><div><div class="spinner"></div>正在驶向海面…</div></div>
+                <iframe src="game/index.html" title="潮汐号海上垂钓小游戏" allow="fullscreen; autoplay; pointer-lock" loading="lazy" onload="this.previousElementSibling.style.display='none'"></iframe>
+              </div>
+            </div>
+            <div class="howto">
+              <h4>玩法说明</h4>
+              <ol>
+                <li><b>抛竿入水</b>点击「抛竿」按钮，或按 <span class="key">F</span> 键，鱼线飞向远处海面。</li>
+                <li><b>环视海面</b>在画面中按住并拖动鼠标，自由转动视角，寻找好海域。</li>
+                <li><b>等待咬钩</b>留意水面动静与提示，鱼咬钩时会出现「咬钩了！」警报。</li>
+                <li><b>快速收线</b>连续点击按钮，或按住 <span class="key">SPACE</span> 收线，把鱼带上来。</li>
+              </ol>
+              <div class="tech-line"><b>技术栈</b> · Three.js / TypeScript / Vite / WebGL</div>
+            </div>
+          </div>
+          <div class="project-tags" style="margin-top:24px"><span>3D 场景</span><span>交互设计</span><span>游戏机制</span><span>WebGL</span></div>
+        </div>
+      </article>
+
+      <!-- 项目 3：小鸭子动画 -->
+      <article class="project-card reveal" style="--d:160ms">
+        <div class="project-body">
+          <div class="project-head">
+            <div><span class="kicker">引用作品 · 三维动画</span><h3 class="project-title">杯子里的<em>橡皮鸭</em></h3></div>
+            <div class="project-index">03</div>
+          </div>
+          <p class="project-desc">一只漂浮在饮品中的橡皮鸭。左侧为页面内绘制的动画演绎，右侧嵌入引用的 3D 模型，可拖拽旋转查看细节。</p>
+          <div class="duck-layout">
+            <div class="duck-stage" aria-label="橡皮鸭在杯中漂浮的动画">
+              <span class="straw"></span>
+              <div class="glass">
+                <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+                <div class="rubber-duck">
+                  <div class="duck-body"></div><div class="duck-head"></div><div class="duck-beak"></div><div class="duck-eye"></div><div class="duck-cheek"></div>
+                </div>
+              </div>
+              <span class="duck-caption">RUBBER DUCK · LOOP</span>
+            </div>
+            <div class="duck-info">
+              <h4>3D 模型预览</h4>
+              <p>拖动模型可以从任意角度观察；页面中的小鸭动画与整体暖色调统一，为简历增添一点轻松的节奏。</p>
+              <div class="duck-embed">
+                <iframe title="Rubber Duck in a Drink - Sketchfab" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/3cb4cfaf1d284b9a9d9e156068899dc6/embed"></iframe>
+              </div>
+              <p class="credit"><a href="https://sketchfab.com/3d-models/rubber-duck-in-a-drink-3cb4cfaf1d284b9a9d9e156068899dc6" target="_blank" rel="nofollow">Rubber Duck in a Drink</a> by <a href="https://sketchfab.com/icebell" target="_blank" rel="nofollow">icebell</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow">Sketchfab</a></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 联系 ============ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div class="reveal"><span class="kicker">05 / Contact</span><h2 class="contact-title">让我们聊聊<br /><em>下一件事。</em></h2><p class="contact-desc">如果你正在寻找一位认真、细致，能够连接商务与实务的新人，欢迎联系我。</p></div>
+      <div class="contact-links reveal" style="--d:120ms">
+        <div class="contact-card">
+          <span class="contact-icon">✉</span>
+          <div><b>Email</b><span>baoyitu@ln.hk</span></div>
+          <a class="copy-btn" href="mailto:baoyitu@ln.hk" style="margin-left:auto">联系 →</a>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon">☎</span>
+          <div><b>Phone</b><span>+852 69501859</span></div>
+          <button class="copy-btn" type="button" data-copy="+852 69501859">复制</button>
+        </div>
+      </div>
+    </div>
+    <footer class="footer">
+      <span>© 2026 BAOYI TU</span>
+      <span>DESIGNED &amp; BUILT WITH INTENTION</span>
+      <span>国际商务 · 数据 · 创意实践</span>
+    </footer>
+  </div>
+</section>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 滚动进度 / 导航状态 / 回到顶部 */
+  const progress = document.getElementById('progress');
+  const nav = document.getElementById('nav');
+  const toTop = document.getElementById('toTop');
+  let ticking = false;
+  function onScroll(){
+    const y = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    nav.classList.toggle('scrolled', y > 40);
+    toTop.classList.toggle('show', y > 600);
+    if(!reduce){
+      document.querySelectorAll('[data-parallax]').forEach(el=>{
+        const k = parseFloat(el.dataset.parallax || 0);
+        el.style.marginTop = (-y * k * 0.35) + 'px';
+      });
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', ()=>{ if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}));
+
+  /* 移动端菜单 */
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', ()=>{
+    const open = navLinks.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+    navLinks.classList.remove('open');
+    menuBtn.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+  }));
+
+  /* 元素入场动画 */
+  const revealObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+  }, {threshold:0.14, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+  /* 技能条 */
+  const skillObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.skill').forEach((s,i)=>{
+          setTimeout(()=>{ s.querySelector('.skill-fill').style.width = s.dataset.value + '%'; }, reduce ? 0 : i*110);
+        });
+        skillObserver.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.25});
+  document.querySelectorAll('.skills-layout').forEach(el=>skillObserver.observe(el));
+
+  /* 导航高亮 */
+  const sections = [...document.querySelectorAll('section[id], header[id]')];
+  const links = [...navLinks.querySelectorAll('a')];
+  const navObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.getAttribute('id');
+        links.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+id));
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(s=>navObserver.observe(s));
+
+  /* 打印 */
+  document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+
+  /* 复制手机号 */
+  document.querySelectorAll('[data-copy]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        const old = btn.textContent; btn.textContent='已复制 ✓';
+        setTimeout(()=>btn.textContent=old, 1600);
+      }catch(err){
+        const old = btn.textContent; btn.textContent='请手动复制';
+        setTimeout(()=>btn.textContent=old, 1600);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
