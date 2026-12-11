@@ -101,6 +101,24 @@ game/
 
 ---
 
+## 鱼谱（图鉴）
+
+顶栏「鱼谱」按钮打开，9 条可钓的鱼各一张真实照片，**已抠掉背景**（透明 WebP），
+配一句物种说明、稀有度、自己的最大纪录与捕获数；没钓到的显示「还没钓到」。
+打开时游戏暂停，`Esc` 或点外面关闭。
+
+- 数据：`FISH_TABLE` 里每条鱼的 `photo` / `note`，纪录存在 `localStorage` 的 `records.species`
+- 图片：`game/fish/*.webp`（900px 宽、带 alpha），作者与许可在 `fish/credits.json`，
+  界面上每张图下方也会显示并可点回 Wikimedia Commons 原页面
+- 想做新的鱼：`tools/cutout.swift`（macOS Vision 前景分割）+ `tools/clean.py`（去掉游离碎块、裁边、导出 WebP）
+
+```bash
+# 抠图：输入任意带背景的照片，输出透明 PNG
+swift tools/cutout.swift input.jpg cutout.png
+# 清理 + 裁边 + 压成 WebP
+python3 tools/clean.py cutout.png fish/newspecies.webp
+```
+
 ## 想继续调的话
 
 | 想改什么 | 在哪 |

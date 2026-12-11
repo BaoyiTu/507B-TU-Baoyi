@@ -18,15 +18,15 @@ import * as THREE from './three.module.js';
    ============================================================ */
 
 const FISH_TABLE = [
-  { name: '蓝鳍金枪鱼', art: 'tuna', rarity: '深海来客', weight: 15, size: [0.8, 1.8], color: '#2f5f8c', accent: '#e6bc52' },
-  { name: '红鲷鱼', art: 'snapper', rarity: '常见鱼获', weight: 21, size: [0.25, 0.8], color: '#cf5b4a', accent: '#a8453a' },
-  { name: '黄尾鰤', art: 'yellowtail', rarity: '常见鱼获', weight: 22, size: [0.4, 1.1], color: '#5f7f6e', accent: '#e8c24d' },
-  { name: '银鲭鱼', art: 'mackerel', rarity: '常见鱼获', weight: 19, size: [0.2, 0.6], color: '#476c76', accent: '#7d9aa0' },
-  { name: '鬼头刀', art: 'dorado', rarity: '少见鱼获', weight: 11, size: [0.8, 1.6], color: '#57a98a', accent: '#3f8f74', spot: '#2f6f8f' },
-  { name: '蝠鲼', art: 'manta', rarity: '稀有访客', weight: 5, size: [2.2, 4.5], color: '#405d6b', accent: '#334c58' },
-  { name: '双髻鲨', art: 'hammerhead', rarity: '稀有访客', weight: 3, size: [2.1, 4.2], color: '#5f7d7b', accent: '#4d6a68' },
-  { name: '大白鲨', art: 'greatwhite', rarity: '传奇鱼获', weight: 2.5, size: [3.5, 6.5], color: '#556b74', accent: '#475d66' },
-  { name: '蓝鲸', art: 'whale', rarity: '海上传说', weight: 0.5, size: [8, 24], color: '#4a7d8a', accent: '#3d6a76' },
+  { name: '蓝鳍金枪鱼', art: 'tuna', photo: 'fish/tuna.webp', note: '远洋洄游的大型鲔鱼，背鳍与鳍条带亮黄色。', rarity: '深海来客', weight: 15, size: [0.8, 1.8], color: '#2f5f8c', accent: '#e6bc52' },
+  { name: '红鲷鱼', art: 'snapper', photo: 'fish/snapper.webp', note: '岩礁底层鱼类，体色鲜红，眼睛很大。', rarity: '常见鱼获', weight: 21, size: [0.25, 0.8], color: '#cf5b4a', accent: '#a8453a' },
+  { name: '黄尾鰤', art: 'yellowtail', photo: 'fish/yellowtail.webp', note: '温带洄游性，尾鳍与体侧线呈明黄色。', rarity: '常见鱼获', weight: 22, size: [0.4, 1.1], color: '#5f7f6e', accent: '#e8c24d' },
+  { name: '银鲭鱼', art: 'mackerel', photo: 'fish/mackerel.webp', note: '集群性上层鱼，背部有波浪状深色斑纹。', rarity: '常见鱼获', weight: 19, size: [0.2, 0.6], color: '#476c76', accent: '#7d9aa0' },
+  { name: '鬼头刀', art: 'dorado', photo: 'fish/dorado.webp', note: '暖水表层鱼，额头方钝，背鳍从头顶连到尾。', rarity: '少见鱼获', weight: 11, size: [0.8, 1.6], color: '#57a98a', accent: '#3f8f74', spot: '#2f6f8f' },
+  { name: '蝠鲼', art: 'manta', photo: 'fish/manta.webp', note: '翼展可达七米，滤食浮游生物，性情温和。', rarity: '稀有访客', weight: 5, size: [2.2, 4.5], color: '#405d6b', accent: '#334c58' },
+  { name: '双髻鲨', art: 'hammerhead', photo: 'fish/hammerhead.webp', note: '头部向两侧延伸成锤状，两眼位于锤端。', rarity: '稀有访客', weight: 3, size: [2.1, 4.2], color: '#5f7d7b', accent: '#4d6a68' },
+  { name: '大白鲨', art: 'greatwhite', photo: 'fish/greatwhite.webp', note: '大型掠食性鲨鱼，嗅觉与电感受器极灵敏。', rarity: '传奇鱼获', weight: 2.5, size: [3.5, 6.5], color: '#556b74', accent: '#475d66' },
+  { name: '蓝鲸', art: 'whale', photo: 'fish/whale.webp', note: '现存最大的动物，体长可超过三十米。', rarity: '海上传说', weight: 0.5, size: [8, 24], color: '#4a7d8a', accent: '#3d6a76' },
 ];
 
 const SUN_DIR = new THREE.Vector3(-0.48, 0.34, -0.81).normalize();
@@ -1012,6 +1012,11 @@ function landFish() {
 
   state.catches += 1;
   records.total += 1;
+  records.species = records.species || {};
+  const stat = records.species[fish.name] || { best: 0, count: 0 };
+  stat.count += 1;
+  if (size > stat.best) stat.best = size;
+  records.species[fish.name] = stat;
   if (isRecord) {
     records.best = size;
     records.bestName = fish.name;
@@ -1231,11 +1236,17 @@ el.cast.addEventListener('pointerleave', () => (input.pointerReel = false));
 el.cast.addEventListener('pointercancel', () => (input.pointerReel = false));
 
 window.addEventListener('keydown', (e) => {
-  if (e.code === 'Escape' && !howto.hidden) {
-    closeHowto();
-    return;
+  if (e.code === 'Escape') {
+    if (!dex.hidden) {
+      closeDex();
+      return;
+    }
+    if (!howto.hidden) {
+      closeHowto();
+      return;
+    }
   }
-  if (!howto.hidden) return; // 弹窗打开时不响应游戏按键
+  if (!howto.hidden || !dex.hidden) return; // 弹层打开时不响应游戏按键
 
   if (e.code === 'Space') {
     if (state.mode === 'fighting') e.preventDefault();
@@ -1384,6 +1395,72 @@ function renderRecord() {
   }
   el.record.textContent = `${records.bestName || '纪录'} ${records.best.toFixed(1)} m`;
 }
+
+/* ---------- 鱼谱 ---------- */
+
+const dex = document.querySelector('#dex');
+const dexGrid = document.querySelector('#dex-grid');
+const dexSub = document.querySelector('#dex-sub');
+let creditData = null;
+
+async function loadCredits() {
+  if (creditData) return creditData;
+  try {
+    const res = await fetch('./fish/credits.json');
+    creditData = (await res.json()).credits || {};
+  } catch (err) {
+    creditData = {};
+  }
+  return creditData;
+}
+
+function buildDex() {
+  const species = records.species || {};
+  dexGrid.innerHTML = FISH_TABLE.map((f) => {
+    const stat = species[f.name];
+    const best = stat
+      ? `<span class="dex-best">最大 ${stat.best.toFixed(1)} m · ${stat.count} 尾</span>`
+      : '<span class="dex-best is-empty">还没钓到</span>';
+    return `<article class="dex-card">
+      <div class="dex-photo"><img src="${f.photo}" alt="${f.name}" loading="lazy" decoding="async"></div>
+      <h3>${f.name}</h3>
+      <p class="dex-note">${f.note}</p>
+      <div class="dex-meta"><span class="dex-rarity">${f.rarity}</span>${best}</div>
+      <p class="dex-credit" data-art="${f.art}"></p>
+    </article>`;
+  }).join('');
+
+  const got = Object.keys(species).length;
+  dexSub.textContent = `已记录 ${got} / ${FISH_TABLE.length} 种`;
+
+  loadCredits().then((cr) => {
+    dexGrid.querySelectorAll('.dex-credit').forEach((node) => {
+      const c = cr[node.dataset.art];
+      if (!c) return;
+      const a = document.createElement('a');
+      a.href = c.page;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      const who = (c.author || 'Wikimedia Commons').replace(/(.{6,}?)\1+/g, '$1').trim();
+      a.textContent = `${who.length > 26 ? who.slice(0, 26) + '…' : who} · ${c.license}`;
+      node.appendChild(a);
+    });
+  });
+}
+
+function openDex() {
+  buildDex();
+  dex.hidden = false;
+  state.paused = true;
+}
+
+function closeDex() {
+  dex.hidden = true;
+  state.paused = false;
+}
+
+document.querySelector('#dex-btn').addEventListener('click', openDex);
+dex.querySelectorAll('[data-dex-close]').forEach((node) => node.addEventListener('click', closeDex));
 
 /* ---------- 玩法弹窗 ---------- */
 

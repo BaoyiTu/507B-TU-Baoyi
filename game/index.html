@@ -34,6 +34,7 @@
             <span>尾</span>
             <em id="record">还没上过鱼</em>
           </div>
+          <button class="text-btn" id="dex-btn" type="button">鱼谱</button>
           <button class="icon-btn" id="help-btn" type="button" aria-label="玩法说明">?</button>
           <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="关闭声音">
             <svg viewBox="0 0 24 24" aria-hidden="true" width="15" height="15">
@@ -79,6 +80,23 @@
           <span id="button-label">抛竿</span>
         </button>
       </div>
+
+      <section class="dex" id="dex" hidden>
+        <div class="dex-scrim" data-dex-close></div>
+        <div class="dex-panel" role="dialog" aria-modal="true" aria-labelledby="dex-title">
+          <header class="dex-head">
+            <div>
+              <h2 id="dex-title">鱼谱</h2>
+              <p id="dex-sub">这条船遇见过/没遇见过的鱼</p>
+            </div>
+            <button class="dex-close" type="button" data-dex-close aria-label="关闭">×</button>
+          </header>
+          <div class="dex-grid" id="dex-grid"></div>
+          <footer class="dex-foot">
+            照片来自 Wikimedia Commons，作者与许可标在每张下方，点击可查看原图页面。
+          </footer>
+        </div>
+      </section>
 
       <div class="howto" id="howto" hidden>
         <div class="howto-scrim" data-close></div>

@@ -1,0 +1,52 @@
+{
+  "credits": {
+    "tuna": {
+      "title": "File:Bluefin-big.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABluefin-big.jpg",
+      "author": "Unknown authorUnknown author",
+      "license": "Public domain"
+    },
+    "snapper": {
+      "title": "File:Lutjanus campechanus (FDA 235).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ALutjanus_campechanus_%28FDA_235%29.jpg",
+      "author": "The U.S. Food and Drug Administration",
+      "license": "Public domain"
+    },
+    "yellowtail": {
+      "title": "File:Yellowtail amberjack.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AYellowtail_amberjack.jpg",
+      "author": "brian gratwicke",
+      "license": "CC BY 2.0"
+    },
+    "mackerel": {
+      "title": "File:Scomber japonicus.png",
+      "page": "https://commons.wikimedia.org/wiki/File%3AScomber_japonicus.png",
+      "author": "Unknown authorUnknown author",
+      "license": "Public domain"
+    },
+    "dorado": {
+      "title": "File:Common Dolphinfish Monterey Bay.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ACommon_Dolphinfish_Monterey_Bay.jpg",
+      "author": "gendereuphorbia",
+      "license": "CC0"
+    },
+    "manta": {
+      "title": "File:Mobula birostris - Australian Museum 2022 rotated.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AMobula_birostris_-_Australian_Museum_2022_rotated.jpg",
+      "author": "Xyxyzyz",
+      "license": "CC0"
+    },
+    "greatwhite": {
+      "title": "File:White shark.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AWhite_shark.jpg",
+      "author": "Pterantula (Terry Goss) at en.wikipedia",
+      "license": "CC BY 2.5"
+    },
+    "whale": {
+      "title": "File:Blow of a blue whale in the Arctic sea.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABlow_of_a_blue_whale_in_the_Arctic_sea.jpg",
+      "author": "AWeith",
+      "license": "CC BY-SA 4.0"
+    }
+  }
+}
