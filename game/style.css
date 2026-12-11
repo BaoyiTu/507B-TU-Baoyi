@@ -5,6 +5,10 @@
 
 :root {
   --cream: #f6f1e3;
+  --paper: #f7ecd6;
+  --ink: #26332f;
+  --ink-soft: #6f7d76;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
   --ink: #17383a;
   --coral: #c9603f;
   --gold: #e0b072;
@@ -300,16 +304,18 @@ body.is-fighting .tension-wrap {
   min-width: 168px;
   height: 52px;
   padding: 0 28px;
-  border: 1px solid rgba(255, 248, 229, 0.9);
+  border: 1.5px solid var(--ink);
   border-radius: 16px;
-  background: #f1e6cd;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  background-blend-mode: multiply;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.16em;
   cursor: pointer;
-  box-shadow: 0 10px 30px rgba(16, 45, 43, 0.28);
+  box-shadow: 3px 4px 0 rgba(38, 51, 47, 0.28);
   transition:
     transform 0.16s var(--ease),
     background 0.16s,
@@ -318,8 +324,9 @@ body.is-fighting .tension-wrap {
 }
 
 .cast-button:hover:not(:disabled) {
-  background: #fff7e2;
-  transform: translateY(-2px);
+  background-color: #fff8e6;
+  transform: translate(-1px, -2px);
+  box-shadow: 4px 6px 0 rgba(38, 51, 47, 0.3);
 }
 
 .cast-button:active:not(:disabled) {
@@ -337,16 +344,16 @@ body.is-fighting .tension-wrap {
 }
 
 .cast-button.is-reel {
-  border-color: rgba(255, 236, 220, 0.85);
-  background: var(--coral);
-  color: #fff6ea;
+  border-color: var(--ink);
+  background-color: var(--coral);
+  background-image: var(--grain);
+  color: var(--paper);
 }
 
 .cast-button.is-cancel {
-  border-color: rgba(247, 233, 201, 0.45);
-  background: rgba(242, 232, 209, 0.12);
-  color: var(--cream);
-  box-shadow: none;
+  border-color: rgba(38, 51, 47, 0.55);
+  background-color: rgba(247, 236, 214, 0.82);
+  color: var(--ink);
 }
 
 /* ---------- 咬钩提示 ---------- */
@@ -361,18 +368,19 @@ body.is-fighting .tension-wrap {
   gap: 16px;
   width: 246px;
   padding: 15px 20px 16px;
-  border: 1px solid rgba(246, 220, 169, 0.4);
+  border: 1.5px solid var(--ink);
   border-radius: 16px;
-  background: rgba(18, 54, 55, 0.82);
-  color: #fff4dc;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  background-blend-mode: multiply;
+  color: var(--ink);
+  box-shadow: 4px 5px 0 rgba(38, 51, 47, 0.2);
   opacity: 0;
   transform: translate(-50%, 10px);
   transition:
     opacity 0.22s var(--ease),
     transform 0.22s var(--ease);
   pointer-events: none;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 .bite-alert.visible {
@@ -392,7 +400,7 @@ body.is-fighting .tension-wrap {
   display: block;
   margin-top: 4px;
   font-size: 10.5px;
-  opacity: 0.72;
+  color: var(--ink-soft);
 }
 
 /* 收线进度：一条水线，一条小鱼在上面往前蹦 */
@@ -410,7 +418,7 @@ body.is-fighting .tension-wrap {
   right: 0;
   height: 2px;
   border-radius: 999px;
-  background: rgba(246, 241, 227, 0.28);
+  background: rgba(38, 51, 47, 0.18);
 }
 
 .fight-fill {
@@ -420,7 +428,7 @@ body.is-fighting .tension-wrap {
   width: 0;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(224, 184, 122, 0.35), #e8c384);
+  background: linear-gradient(90deg, rgba(185, 137, 63, 0.3), #b9873f);
   transition: width 0.12s linear;
 }
 
@@ -430,11 +438,11 @@ body.is-fighting .tension-wrap {
   left: 0;
   width: 30px;
   height: 19px;
-  color: #f4e6c8;
+  color: var(--ink);
   transform: translate(-50%, -100%);
   animation: fish-hop 0.62s ease-in-out infinite;
   transition: left 0.12s linear;
-  filter: drop-shadow(0 2px 3px rgba(6, 26, 28, 0.45));
+  filter: drop-shadow(0 1px 0 rgba(38, 51, 47, 0.35));
 }
 
 .fight-fish svg {
@@ -449,7 +457,11 @@ body.is-fighting .tension-wrap {
 }
 
 .fish-eye {
-  fill: #16383a;
+  fill: var(--paper);
+}
+
+.fish-pupil {
+  fill: var(--ink);
 }
 
 /* 蹦起来的高度跟着节奏变化，别太机械 */
@@ -478,17 +490,20 @@ body.is-fighting .tension-wrap {
   gap: 14px;
   min-width: 236px;
   padding: 15px 18px;
-  border-left: 2px solid var(--coral);
+  border: 1.5px solid var(--ink);
+  border-left: 4px solid var(--coral);
   border-radius: 16px;
-  background: rgba(246, 240, 224, 0.97);
-  color: #1c3f41;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  background-blend-mode: multiply;
+  color: var(--ink);
   opacity: 0;
   transform: translate(-50%, 12px);
   transition:
     opacity 0.24s var(--ease),
     transform 0.24s var(--ease);
   pointer-events: none;
-  box-shadow: 0 14px 40px rgba(18, 48, 46, 0.22);
+  box-shadow: 4px 5px 0 rgba(38, 51, 47, 0.2);
 }
 
 .catch-toast.visible {
@@ -508,10 +523,19 @@ body.is-fighting .tension-wrap {
 
 .catch-svg {
   display: block;
+  overflow: visible;
   width: 100%;
   height: 100%;
-  overflow: visible;
   animation: catch-pop 0.5s var(--ease) both;
+}
+
+/* 绘本式墨线：所有实体描边，腹白高光已经标了 stroke:none */
+.catch-svg path,
+.catch-svg circle {
+  stroke: #2b3a35;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 @keyframes catch-pop {
@@ -541,7 +565,7 @@ body.is-fighting .tension-wrap {
   margin-bottom: 3px;
   font-size: 10px;
   letter-spacing: 0.08em;
-  color: #6d8a84;
+  color: var(--ink-soft);
 }
 
 .catch-toast strong {
@@ -600,10 +624,13 @@ body.is-fighting .tension-wrap {
   position: relative;
   width: min(400px, 100%);
   padding: 34px 34px 28px;
+  border: 1.5px solid var(--ink);
   border-radius: 16px;
-  background: #f7f1e2;
-  color: #1d3b3c;
-  box-shadow: 0 30px 80px rgba(6, 26, 28, 0.4);
+  background-color: var(--paper);
+  background-image: var(--grain);
+  background-blend-mode: multiply;
+  color: var(--ink);
+  box-shadow: 8px 10px 0 rgba(38, 51, 47, 0.22), 0 30px 70px rgba(6, 26, 28, 0.35);
   animation: card-in 0.3s var(--ease);
 }
 
@@ -613,7 +640,7 @@ body.is-fighting .tension-wrap {
   font-size: 24px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: #17383a;
+  color: var(--ink);
 }
 
 .howto-card ol {
@@ -650,35 +677,36 @@ body.is-fighting .tension-wrap {
 .howto-card li span {
   font-size: 12px;
   line-height: 1.7;
-  color: #5d6f6c;
+  color: var(--ink-soft);
 }
 
 .howto-card kbd {
   margin: 0 2px;
   padding: 1px 6px;
-  border: 1px solid rgba(29, 59, 60, 0.24);
+  border: 1px solid rgba(38, 51, 47, 0.5);
   border-radius: 6px;
   font-family: var(--sans);
   font-size: 10.5px;
-  color: #334d4a;
+  color: var(--ink);
 }
 
 .howto-note {
   margin: 4px 0 22px;
   padding-top: 14px;
-  border-top: 1px solid rgba(29, 59, 60, 0.12);
+  border-top: 1px solid rgba(38, 51, 47, 0.2);
   font-size: 11.5px;
   line-height: 1.7;
-  color: #7a8a84;
+  color: var(--ink-soft);
 }
 
 .howto-start {
   width: 100%;
   height: 46px;
-  border: 1px solid #17383a;
+  border: 1.5px solid var(--ink);
   border-radius: 16px;
-  background: #17383a;
-  color: #f7f1e2;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 3px 3px 0 rgba(38, 51, 47, 0.25);
   font-family: var(--sans);
   font-size: 13px;
   letter-spacing: 0.2em;
@@ -687,7 +715,14 @@ body.is-fighting .tension-wrap {
 }
 
 .howto-start:hover {
-  background: #235052;
+  background: #3a4f49;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 rgba(38, 51, 47, 0.26);
+}
+
+.howto-start:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
 }
 
 .howto-close {

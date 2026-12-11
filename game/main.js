@@ -1077,7 +1077,7 @@ const ART = {
     return `
       <path d="M16 22 4 11c3 6 4 9 4 11s-1 5-4 11z" fill="${c}"/>
       <path d="M15 22c6-8 16-12 30-12 12 0 21 4 25 12-4 8-13 12-25 12-14 0-24-4-30-12z" fill="${c}"/>
-      <path d="M22 28c9 3 18 3 26 1-7 3-15 4-21 2-2-1-4-2-5-3z" fill="#fff" opacity=".3"/>
+      <path d="M22 28c9 3 18 3 26 1-7 3-15 4-21 2-2-1-4-2-5-3z" fill="#fff" stroke="none" opacity=".3"/>
       <path d="M42 10c2-6 7-7 10-3-4 1-7 2-10 3z" fill="${c}"/>
       <path d="M49 9l2-4 2 4zM55 9l2-4 2 4zM61 10l2-4 2 4z" fill="${a}"/>
       <path d="M49 35l2 4 2-4zM55 35l2 4 2-4z" fill="${a}"/>
@@ -1093,7 +1093,7 @@ const ART = {
       <path d="M19 22 5 11c3 6 4 9 4 11s-1 5-4 11z" fill="${a}"/>
       <path d="M18 22c3-10 14-14 26-14 10 0 18 5 20 14-2 9-10 14-20 14-12 0-23-4-26-14z" fill="${c}"/>
       <path d="M27 10l3-4 3 4 3-4 3 4 3-4 3 4z" fill="${a}"/>
-      <path d="M25 31c9 3 17 3 25 1-7 3-15 4-20 3-2-1-4-2-5-4z" fill="#fff" opacity=".28"/>
+      <path d="M25 31c9 3 17 3 25 1-7 3-15 4-20 3-2-1-4-2-5-4z" fill="#fff" stroke="none" opacity=".28"/>
       <path d="M58 26c2 1 4 1 5 0" stroke="${a}" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/>
       ${eye(53, 19, 4.4, 2.3)}`;
   },
@@ -1136,7 +1136,7 @@ const ART = {
       <circle cx="34" cy="24" r="1.7" fill="${sp}" opacity=".5"/>
       <circle cx="40" cy="26" r="1.4" fill="${sp}" opacity=".45"/>
       <circle cx="46" cy="23" r="1.3" fill="${sp}" opacity=".4"/>
-      <path d="M22 28c7 3 14 3 20 2-5 2-11 3-15 2-2-1-4-2-5-4z" fill="#fff" opacity=".28"/>
+      <path d="M22 28c7 3 14 3 20 2-5 2-11 3-15 2-2-1-4-2-5-4z" fill="#fff" stroke="none" opacity=".28"/>
       ${eye(53, 18, 2.8, 1.5)}`;
   },
 
@@ -1148,7 +1148,7 @@ const ART = {
       <path d="M36 31c0 5 1 9 2 13" stroke="${a}" stroke-width="1.8" stroke-linecap="round" fill="none"/>
       <path d="M36 7c10 0 22 7 34 18-14-2-24 0-34 6-10-6-20-8-34-6C14 14 26 7 36 7z" fill="${c}"/>
       <path d="M36 7c-3 0-5-2-6-5 4 1 6 3 6 5zM36 7c3 0 5-2 6-5-4 1-6 3-6 5z" fill="${a}"/>
-      <path d="M36 26c6-3 12-4 18-3-6 2-12 5-18 9-6-4-12-7-18-9 6-1 12 0 18 3z" fill="#fff" opacity=".14"/>
+      <path d="M36 26c6-3 12-4 18-3-6 2-12 5-18 9-6-4-12-7-18-9 6-1 12 0 18 3z" fill="#fff" stroke="none" opacity=".14"/>
       ${eye(30, 13, 2.2, 1.1)}
       ${eye(42, 13, 2.2, 1.1)}`;
   },
@@ -1176,7 +1176,7 @@ const ART = {
       <path d="M12 22c5-7 16-11 30-11 13 0 22 5 26 11-4 6-13 11-26 11-14 0-25-4-30-11z" fill="${c}"/>
       <path d="M38 11c2-7 7-9 11-4-4 1-8 2-11 4z" fill="${a}"/>
       <path d="M33 33c-4 5-5 8-6 10 5-2 9-5 11-9z" fill="${a}" opacity=".85"/>
-      <path d="M18 27c10 4 22 4 33 2-8 4-19 5-26 3-4-1-6-3-7-5z" fill="#fff" opacity=".55"/>
+      <path d="M18 27c10 4 22 4 33 2-8 4-19 5-26 3-4-1-6-3-7-5z" fill="#fff" stroke="none" opacity=".55"/>
       <path d="M24 18v8M28 17v9M32 17v9" stroke="${a}" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
       ${eye(54, 19, 2.9, 1.5)}`;
   },
@@ -1189,7 +1189,7 @@ const ART = {
       <path d="M10 22 0 12c3 5 4 8 4 10s-1 5-4 10z" fill="${a}"/>
       <path d="M9 22C9 13 20 9 33 9c15 0 27 6 33 13-6 7-18 13-33 13-13 0-24-4-24-13z" fill="${c}"/>
       <path d="M46 10c2-4 6-4 8-1-3 0-6 0-8 1z" fill="${a}"/>
-      <path d="M14 29c11 4 23 4 34 1-6 4-14 6-21 5-5-1-10-3-13-6z" fill="#fff" opacity=".24"/>
+      <path d="M14 29c11 4 23 4 34 1-6 4-14 6-21 5-5-1-10-3-13-6z" fill="#fff" stroke="none" opacity=".24"/>
       <path d="M20 27c4 2 8 3 12 3M21 31c3 1 6 1 9 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".3"/>
       ${eye(57, 20, 2.4, 1.2)}`;
   },
