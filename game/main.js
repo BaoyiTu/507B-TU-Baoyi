@@ -18,15 +18,15 @@ import * as THREE from './three.module.js';
    ============================================================ */
 
 const FISH_TABLE = [
-  { name: '蓝鳍金枪鱼', kind: 'fish', rarity: '深海来客', weight: 15, size: [0.8, 1.8], color: '#327a82' },
-  { name: '红鲷鱼', kind: 'fish', rarity: '常见鱼获', weight: 21, size: [0.25, 0.8], color: '#d77751' },
-  { name: '黄尾鰤', kind: 'fish', rarity: '常见鱼获', weight: 22, size: [0.4, 1.1], color: '#c49a42' },
-  { name: '银鲭鱼', kind: 'fish', rarity: '常见鱼获', weight: 19, size: [0.2, 0.6], color: '#8ca7a0' },
-  { name: '鬼头刀', kind: 'fish', rarity: '少见鱼获', weight: 11, size: [0.8, 1.6], color: '#53a988' },
-  { name: '蝠鲼', kind: 'ray', rarity: '稀有访客', weight: 5, size: [2.2, 4.5], color: '#485f69' },
-  { name: '双髻鲨', kind: 'shark', rarity: '稀有访客', weight: 3, size: [2.1, 4.2], color: '#68767a' },
-  { name: '大白鲨', kind: 'shark', rarity: '传奇鱼获', weight: 2.5, size: [3.5, 6.5], color: '#65777b' },
-  { name: '蓝鲸', kind: 'whale', rarity: '海上传说', weight: 0.5, size: [8, 24], color: '#527b83' },
+  { name: '蓝鳍金枪鱼', art: 'tuna', rarity: '深海来客', weight: 15, size: [0.8, 1.8], color: '#2f5f8c', accent: '#e6bc52' },
+  { name: '红鲷鱼', art: 'snapper', rarity: '常见鱼获', weight: 21, size: [0.25, 0.8], color: '#cf5b4a', accent: '#a8453a' },
+  { name: '黄尾鰤', art: 'yellowtail', rarity: '常见鱼获', weight: 22, size: [0.4, 1.1], color: '#5f7f6e', accent: '#e8c24d' },
+  { name: '银鲭鱼', art: 'mackerel', rarity: '常见鱼获', weight: 19, size: [0.2, 0.6], color: '#476c76', accent: '#7d9aa0' },
+  { name: '鬼头刀', art: 'dorado', rarity: '少见鱼获', weight: 11, size: [0.8, 1.6], color: '#57a98a', accent: '#3f8f74', spot: '#2f6f8f' },
+  { name: '蝠鲼', art: 'manta', rarity: '稀有访客', weight: 5, size: [2.2, 4.5], color: '#405d6b', accent: '#334c58' },
+  { name: '双髻鲨', art: 'hammerhead', rarity: '稀有访客', weight: 3, size: [2.1, 4.2], color: '#5f7d7b', accent: '#4d6a68' },
+  { name: '大白鲨', art: 'greatwhite', rarity: '传奇鱼获', weight: 2.5, size: [3.5, 6.5], color: '#556b74', accent: '#475d66' },
+  { name: '蓝鲸', art: 'whale', rarity: '海上传说', weight: 0.5, size: [8, 24], color: '#4a7d8a', accent: '#3d6a76' },
 ];
 
 const SUN_DIR = new THREE.Vector3(-0.48, 0.34, -0.81).normalize();
@@ -1059,45 +1059,145 @@ function escapeFish(reason) {
  * 卡通鱼插画：四种体型（普通鱼 / 鲨鱼 / 蝠鲼 / 鲸），按鱼种颜色上色。
  * 统一 viewBox 0 0 72 44，奶油色腹部 + 一只白眼球，和界面同一套画风。
  */
+/**
+ * 每条鱼单独画的卡通形象：体型、鳍的位置、花纹都按物种特征来，
+ * 统一 viewBox 0 0 72 44、朝右、平涂 + 奶油腹白，和界面同一套画风。
+ */
+const BONE = '#fdf6e8';
+
+function eye(x, y, r = 3, p = 1.6) {
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${BONE}"/><circle cx="${x + r * 0.35}" cy="${y}" r="${p}" fill="#1d3436"/>`;
+}
+
+const ART = {
+  // 金枪鱼：鱼雷身、新月尾、背腹两排黄色小鳍
+  tuna: (f) => {
+    const c = f.color;
+    const a = f.accent;
+    return `
+      <path d="M16 22 4 11c3 6 4 9 4 11s-1 5-4 11z" fill="${c}"/>
+      <path d="M15 22c6-8 16-12 30-12 12 0 21 4 25 12-4 8-13 12-25 12-14 0-24-4-30-12z" fill="${c}"/>
+      <path d="M22 28c9 3 18 3 26 1-7 3-15 4-21 2-2-1-4-2-5-3z" fill="#fff" opacity=".3"/>
+      <path d="M42 10c2-6 7-7 10-3-4 1-7 2-10 3z" fill="${c}"/>
+      <path d="M49 9l2-4 2 4zM55 9l2-4 2 4zM61 10l2-4 2 4z" fill="${a}"/>
+      <path d="M49 35l2 4 2-4zM55 35l2 4 2-4z" fill="${a}"/>
+      <path d="M34 27c-4 3-6 5-9 6 5 0 8-2 10-4z" fill="${c}"/>
+      ${eye(56, 19)}`;
+  },
+
+  // 红鲷：体高背隆、眼睛大、背鳍带硬棘
+  snapper: (f) => {
+    const c = f.color;
+    const a = f.accent;
+    return `
+      <path d="M19 22 5 11c3 6 4 9 4 11s-1 5-4 11z" fill="${a}"/>
+      <path d="M18 22c3-10 14-14 26-14 10 0 18 5 20 14-2 9-10 14-20 14-12 0-23-4-26-14z" fill="${c}"/>
+      <path d="M27 10l3-4 3 4 3-4 3 4 3-4 3 4z" fill="${a}"/>
+      <path d="M25 31c9 3 17 3 25 1-7 3-15 4-20 3-2-1-4-2-5-4z" fill="#fff" opacity=".28"/>
+      <path d="M58 26c2 1 4 1 5 0" stroke="${a}" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/>
+      ${eye(53, 19, 4.4, 2.3)}`;
+  },
+
+  // 黄尾鰤：细长身、黄色尾鳍、体侧一条黄线
+  yellowtail: (f) => {
+    const c = f.color;
+    const a = f.accent;
+    return `
+      <path d="M17 22 3 11c3 6 4 9 4 11s-1 5-4 11z" fill="${a}"/>
+      <path d="M16 22c6-7 18-10 31-10 11 0 20 4 24 10-4 6-13 10-24 10-13 0-25-3-31-10z" fill="${c}"/>
+      <path d="M21 22c9 2 19 2 28 0" stroke="${a}" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>
+      <path d="M41 12c2-5 6-6 8-2-3 0-6 1-8 2z" fill="${a}"/>
+      <path d="M43 31c3 1 5 3 7 5-3 0-6-1-7-3z" fill="${a}" opacity=".8"/>
+      ${eye(55, 18, 2.9, 1.5)}`;
+  },
+
+  // 银鲭：纺锤形、背部波浪花纹、尾柄带小鳍
+  mackerel: (f) => {
+    const c = f.color;
+    const a = f.accent;
+    return `
+      <path d="M18 22 5 12c3 6 4 9 4 10s-1 4-4 10z" fill="${c}"/>
+      <path d="M17 22c6-5 18-8 30-8 11 0 19 3 23 8-4 5-12 8-23 8-12 0-24-3-30-8z" fill="${c}"/>
+      <path d="M22 26c8 3 17 3 25 1-7 3-15 4-20 3-3-1-4-2-5-4z" fill="#dfe9e6" opacity=".55"/>
+      <path d="M30 17c2 2 2 4 0 6M36 16c2 2 2 4 0 6M42 16c2 2 2 3 0 5" stroke="#223d45" stroke-width="2" stroke-linecap="round" fill="none" opacity=".65"/>
+      <path d="M48 14l1 4 2-4zM53 14l1 4 2-4z" fill="${a}"/>
+      ${eye(52, 19, 2.6, 1.4)}`;
+  },
+
+  // 鬼头刀：方头、背鳍从头连到尾、身上蓝点、尾鳍深叉
+  dorado: (f) => {
+    const c = f.color;
+    const a = f.accent;
+    const sp = f.spot || '#2f6f8f';
+    return `
+      <path d="M15 22 3 9c3 7 4 10 4 13s-1 6-4 13z" fill="${a}"/>
+      <path d="M14 22c4-8 13-12 24-12 10 0 18 3 22 8 2 2 2 5 0 7-4 5-12 8-22 8-11 0-20-4-24-11z" fill="${c}"/>
+      <path d="M22 12c8-4 18-4 26-1 5 2 8 4 10 7-8-3-18-4-26-4-4 0-7-1-10-2z" fill="${a}"/>
+      <circle cx="34" cy="24" r="1.7" fill="${sp}" opacity=".5"/>
+      <circle cx="40" cy="26" r="1.4" fill="${sp}" opacity=".45"/>
+      <circle cx="46" cy="23" r="1.3" fill="${sp}" opacity=".4"/>
+      <path d="M22 28c7 3 14 3 20 2-5 2-11 3-15 2-2-1-4-2-5-4z" fill="#fff" opacity=".28"/>
+      ${eye(53, 18, 2.8, 1.5)}`;
+  },
+
+  // 蝠鲼：宽扁菱形翼、细长鞭尾、小眼睛
+  manta: (f) => {
+    const c = f.color;
+    const a = f.accent;
+    return `
+      <path d="M36 31c0 5 1 9 2 13" stroke="${a}" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <path d="M36 7c10 0 22 7 34 18-14-2-24 0-34 6-10-6-20-8-34-6C14 14 26 7 36 7z" fill="${c}"/>
+      <path d="M36 7c-3 0-5-2-6-5 4 1 6 3 6 5zM36 7c3 0 5-2 6-5-4 1-6 3-6 5z" fill="${a}"/>
+      <path d="M36 26c6-3 12-4 18-3-6 2-12 5-18 9-6-4-12-7-18-9 6-1 12 0 18 3z" fill="#fff" opacity=".14"/>
+      ${eye(30, 13, 2.2, 1.1)}
+      ${eye(42, 13, 2.2, 1.1)}`;
+  },
+
+  // 双髻鲨：头部横向的锤状突起，眼睛长在两端
+  hammerhead: (f) => {
+    const c = f.color;
+    const a = f.accent;
+    return `
+      <path d="M18 22 6 15c3 4 4 6 4 7s-1 3-4 7z" fill="${a}"/>
+      <path d="M17 22c8-6 18-9 28-9v18c-10 0-20-3-28-9z" fill="${c}"/>
+      <path d="M57 8c6 0 9 4 9 8v12c0 4-3 8-9 8s-8-4-8-8V16c0-4 2-8 8-8z" fill="${a}"/>
+      <path d="M52 20h10" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+      <path d="M24 18v7M28 17v8" stroke="${a}" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+      ${eye(60, 12, 2.5, 1.2)}
+      ${eye(60, 32, 2.5, 1.2)}`;
+  },
+
+  // 大白鲨：吻尖、背鳍高、胸鳍大、腹白分界清楚、五道鳃裂
+  greatwhite: (f) => {
+    const c = f.color;
+    const a = f.accent;
+    return `
+      <path d="M13 22 0 12c4 6 5 9 5 10s-1 5-5 10z" fill="${a}"/>
+      <path d="M12 22c5-7 16-11 30-11 13 0 22 5 26 11-4 6-13 11-26 11-14 0-25-4-30-11z" fill="${c}"/>
+      <path d="M38 11c2-7 7-9 11-4-4 1-8 2-11 4z" fill="${a}"/>
+      <path d="M33 33c-4 5-5 8-6 10 5-2 9-5 11-9z" fill="${a}" opacity=".85"/>
+      <path d="M18 27c10 4 22 4 33 2-8 4-19 5-26 3-4-1-6-3-7-5z" fill="#fff" opacity=".55"/>
+      <path d="M24 18v8M28 17v9M32 17v9" stroke="${a}" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+      ${eye(54, 19, 2.9, 1.5)}`;
+  },
+
+  // 蓝鲸：体形巨大、背鳍很小很靠后、尾叶宽、喉腹有褶
+  whale: (f) => {
+    const c = f.color;
+    const a = f.accent;
+    return `
+      <path d="M10 22 0 12c3 5 4 8 4 10s-1 5-4 10z" fill="${a}"/>
+      <path d="M9 22C9 13 20 9 33 9c15 0 27 6 33 13-6 7-18 13-33 13-13 0-24-4-24-13z" fill="${c}"/>
+      <path d="M46 10c2-4 6-4 8-1-3 0-6 0-8 1z" fill="${a}"/>
+      <path d="M14 29c11 4 23 4 34 1-6 4-14 6-21 5-5-1-10-3-13-6z" fill="#fff" opacity=".24"/>
+      <path d="M20 27c4 2 8 3 12 3M21 31c3 1 6 1 9 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".3"/>
+      ${eye(57, 20, 2.4, 1.2)}`;
+  },
+};
+
 function fishArt(fish) {
-  const c = fish.color;
-  const eye = (x, y) =>
-    `<circle cx="${x}" cy="${y}" r="3.4" fill="#fdf6e8"/><circle cx="${x + 1.3}" cy="${y}" r="1.7" fill="#1d3436"/>`;
-
-  const shapes = {
-    fish: `
-      <path d="M20 22 4 10l4 12-4 12z" fill="${c}" opacity=".9"/>
-      <path d="M18 22C22 13 31 9 42 9c12 0 21 6 23 13-2 7-11 13-23 13-11 0-20-4-24-13z" fill="${c}"/>
-      <path d="M40 9c3-6 9-7 12-3-5 0-9 1-12 3z" fill="${c}" opacity=".7"/>
-      <path d="M26 30c8 4 18 4 26 2-6 3-14 4-20 2-3-1-5-2-6-4z" fill="#fff" opacity=".32"/>
-      <path d="M53 26c2 1 3 1 5 0" stroke="${c}" stroke-width="1.5" stroke-linecap="round" opacity=".55" fill="none"/>
-      ${eye(55, 19)}`,
-    shark: `
-      <path d="M13 24 0 9c5 7 7 11 7 15s-2 8-7 15z" fill="${c}" opacity=".92"/>
-      <path d="M12 24c5-10 17-15 31-15 13 0 22 6 26 15-4 8-14 12-26 12-13 0-25-4-31-12z" fill="${c}"/>
-      <path d="M39 10c2-7 7-9 11-5-5 1-8 2-11 5z" fill="${c}" opacity=".75"/>
-      <path d="M34 32c-4 6-6 9-8 11 6-1 11-5 14-9z" fill="${c}" opacity=".8"/>
-      <path d="M20 32c8 3 18 3 26 1-6 3-14 4-19 2-3-1-5-2-7-3z" fill="#fff" opacity=".26"/>
-      <path d="M24 20v6M28 19v7M32 18v8" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".3"/>
-      ${eye(55, 20)}`,
-    ray: `
-      <path d="M12 22C8 22 4 23 1 25" stroke="${c}" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-      <path d="M68 22C58 12 44 8 30 10 22 11 16 14 11 18 8 20 5 21 2 22c3 1 6 2 9 4 5 4 11 7 19 8 14 2 28-2 38-12z" fill="${c}"/>
-      <path d="M20 26c6 3 14 4 22 2-4 3-10 4-15 3-3-1-5-2-7-5z" fill="#fff" opacity=".2"/>
-      <path d="M52 26c3 1 6 1 8 0" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".35" fill="none"/>
-      ${eye(56, 19)}`,
-    whale: `
-      <path d="M8 22 0 13c3 4 4 7 4 9s-1 5-4 9z" fill="${c}" opacity=".9"/>
-      <path d="M8 22C8 13 19 8 31 8c16 0 29 6 37 14-8 8-21 14-37 14-12 0-23-5-23-14z" fill="${c}"/>
-      <path d="M47 9c2-5 7-5 9-1-4 0-7 0-9 1z" fill="${c}" opacity=".7"/>
-      <path d="M14 30c11 4 23 4 33 0-6 4-13 6-19 6-7 0-11-2-14-6z" fill="#fff" opacity=".26"/>
-      <path d="M22 28c4 2 8 3 12 3M24 32c3 1 6 1 9 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25" fill="none"/>
-      ${eye(58, 20)}`,
-  };
-
-  return `<svg class="catch-svg" viewBox="0 0 72 44" role="img" aria-label="${fish.name}">${
-    shapes[fish.kind] || shapes.fish
-  }</svg>`;
+  const draw = ART[fish.art] || ART.snapper;
+  return `<svg class="catch-svg" viewBox="0 0 72 44" role="img" aria-label="${fish.name}">${draw(fish)}</svg>`;
 }
 
 function pickFish() {
