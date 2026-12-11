@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#fec5ce" />
+<title>Duck in a Drink · BAOYI TU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/shared.css" />
+</head>
+<body class="is-covered">
+
+<div class="curtain" aria-hidden="true">
+  <div class="curtain__half curtain__half--left"></div>
+  <div class="curtain__half curtain__half--right"></div>
+  <div class="curtain__mark">RUBBER DUCK</div>
+</div>
+
+<nav class="site-nav">
+  <a class="brand" href="index.html" data-nav data-label="HOME"><span class="brand-mark">T</span><span>BAOYI TU<small>PORTFOLIO 2026</small></span></a>
+  <div class="nav-right">
+    <a class="nav-link" href="#process">PROCESS</a>
+    <a class="nav-back" href="index.html" data-nav data-label="HOME">← Back to works</a>
+  </div>
+</nav>
+
+<div class="floaters" aria-hidden="true"></div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <span class="kicker reveal">Work 03 · 3D Animation Study</span>
+    <h1 class="reveal" style="--d:70ms">Duck in<br /><em>a drink.</em></h1>
+    <p class="page-lead reveal" style="--d:140ms">A small study in motion and tone: one ordinary object, bobbing gently, placed in a warm colour world. Rendered twice — once in CSS, once as a rotatable 3D model.</p>
+    <div class="meta-strip reveal" style="--d:200ms"><span class="tag">CSS Motion</span><span class="tag">Sketchfab 3D</span><span class="tag">Colour Study</span></div>
+  </div>
+</header>
+
+<section class="block" style="padding-top:10px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">The final work · 成品</span>
+      <h2 class="block-title" style="font-size:clamp(24px,3vw,34px)">Two takes on one duck</h2>
+      <div class="process-grid">
+        <div class="stage duck-stage">
+          <span class="straw"></span>
+          <div class="glass">
+            <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+            <div class="rubber-duck"><div class="duck-body"></div><div class="duck-head"></div><div class="duck-beak"></div><div class="duck-eye"></div><div class="duck-cheek"></div></div>
+          </div>
+        </div>
+        <div class="stage embed3d">
+          <iframe title="Rubber Duck in a Drink" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/3cb4cfaf1d284b9a9d9e156068899dc6/embed"></iframe>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px">Left: CSS animation drawn for this page. Right: <a href="https://sketchfab.com/3d-models/rubber-duck-in-a-drink-3cb4cfaf1d284b9a9d9e156068899dc6" target="_blank" rel="nofollow" style="color:var(--p400);font-weight:600;border-bottom:1px solid currentColor">Rubber Duck in a Drink</a> by <a href="https://sketchfab.com/icebell" target="_blank" rel="nofollow" style="color:var(--p400);font-weight:600">icebell</a> on Sketchfab.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0" id="process">
+  <div class="wrap">
+    <span class="kicker reveal">Design process</span>
+    <h2 class="block-title reveal">Observing <em>small things.</em></h2>
+    <div class="process-grid">
+      <div class="process-item reveal"><span class="num">01 / INSIGHT</span><h4>User insight</h4><p>A rubber duck is a familiar, low-stakes object. Using it as the subject makes a technical study approachable — the viewer smiles first, then notices the motion.</p></div>
+      <div class="process-item reveal" style="--d:80ms"><span class="num">02 / SKETCH</span><h4>Shape sketch</h4><p>Broken into primitives: ellipse body, circle head, triangle beak, dot eye. The cup is a rounded trapezoid with a straw and three rising bubbles.</p></div>
+      <div class="process-item reveal" style="--d:160ms"><span class="num">03 / LOGIC</span><h4>Motion logic</h4><p>The duck bobs on a 3.2s ease-in-out loop with a ±3° tilt; bubbles rise every 4.5s with staggered delays. Values tuned so the loop feels calm, not mechanical.</p></div>
+      <div class="process-item reveal" style="--d:240ms"><span class="num">04 / COLOUR</span><h4>Palette control</h4><p>The reference 3D model keeps its native colours; the CSS version is rebuilt in the portfolio palette so both sit in one visual language without recoloring the source asset.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="summary reveal">
+      <span class="kicker">Statement</span>
+      <h4>作品说明（约 200 字）</h4>
+      <p>这是一件关于「小物件」的动效研究作品，主体为漂浮在饮品中的橡皮鸭。创作洞察在于：熟悉的低风险物件能降低观看门槛，让观众先被趣味吸引，再注意到运动本身的细节。设计过程从形体拆解开始，把鸭子概括为椭圆身体、圆形头部、三角喙与点状眼睛，杯子则由圆角梯形、吸管和气泡构成；草图阶段确定各元素的比例与层叠关系。交互与动效逻辑上，鸭子以 3.2 秒周期上下漂浮并伴随轻微倾斜，气泡以 4.5 秒周期错峰上升，参数经过多次微调，使循环显得自然而不机械。作品同时呈现两种版本：左侧为用本作品集配色重绘的 CSS 动画，右侧为可拖拽旋转的 Sketchfab 三维模型引用。色彩处理刻意不改动原模型，而让 CSS 版本主动靠近统一色板，使两者在同一页面里协调共存，体现了「艺术 + 文化」层面的取舍。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="page-foot wrap">
+  <a class="foot-link" href="index.html" data-nav data-label="HOME">← Back to all works</a>
+  <span class="foot-note">Work 03 / 03</span>
+</footer>
+
+<script src="assets/shared.js"></script>
+</body>
+</html>

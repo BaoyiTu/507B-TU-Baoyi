@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#fec5ce" />
+<title>Interactive Resume · BAOYI TU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/shared.css" />
+</head>
+<body class="is-covered">
+
+<div class="curtain" aria-hidden="true">
+  <div class="curtain__half curtain__half--left"></div>
+  <div class="curtain__half curtain__half--right"></div>
+  <div class="curtain__mark">RESUME</div>
+</div>
+
+<nav class="site-nav">
+  <a class="brand" href="index.html" data-nav data-label="HOME"><span class="brand-mark">T</span><span>BAOYI TU<small>PORTFOLIO 2026</small></span></a>
+  <div class="nav-right">
+    <a class="nav-link" href="#finish">FINAL WORK</a>
+    <a class="nav-back" href="index.html" data-nav data-label="HOME">← Back to works</a>
+  </div>
+</nav>
+
+<div class="floaters" aria-hidden="true"></div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <span class="kicker reveal">Work 01 · Interactive Resume</span>
+    <h1 class="reveal" style="--d:70ms">Get it right.<br /><em>Get it done.</em></h1>
+    <p class="page-lead reveal" style="--d:140ms">A resume rebuilt as a small website: information arranged in layers, revealed as you scroll, with the people who read it in mind.</p>
+    <div class="meta-strip reveal" style="--d:200ms"><span class="tag">HTML / CSS / Vanilla JS</span><span class="tag">Responsive</span><span class="tag">Print-ready</span></div>
+  </div>
+</header>
+
+<section class="block" style="padding-top:10px">
+  <div class="wrap">
+    <div class="panel reveal">
+      <span class="kicker">The final work · 成品</span>
+      <h2 class="block-title" style="font-size:clamp(24px,3vw,34px)">The resume itself</h2>
+      <div class="cv-grid">
+        <div class="cv-item">
+          <div class="cv-date">2022.09 — 2026.06 · Hunan</div>
+          <h3 class="cv-title">Central South University of Forestry and Technology <small style="font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted)">BBA, International Business</small></h3>
+          <p class="cv-desc">Coursework in international trade, commercial law, business English, data analysis, finance and negotiation.</p>
+        </div>
+        <div class="cv-item">
+          <div class="cv-date">2023.12 — 2024.03 · Zhuhai</div>
+          <h3 class="cv-title">Zhuhai Xunming International Trade <small style="font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted)">Product Assistant</small></h3>
+          <p class="cv-desc">Collected and analysed product information, maintained the product database, and built market insight.</p>
+        </div>
+        <div class="cv-item">
+          <div class="cv-date">2024 · Zhuhai / Bank / Notary</div>
+          <h3 class="cv-title">Three more practices</h3>
+          <p class="cv-desc">Financial data analysis at Huazi Financial Services, banking at China Everbright Bank, and cross-border notary work in Yinchuan.</p>
+        </div>
+        <div class="cv-item cv-skills">
+          <div class="cv-date">Core skills</div>
+          <div class="skill-line"><div class="sk-top"><span>Cross-border documents</span><span>88</span></div><div class="sk-track"><div class="sk-fill" data-w="88"></div></div></div>
+          <div class="skill-line"><div class="sk-top"><span>Export trade research</span><span>90</span></div><div class="sk-track"><div class="sk-fill" data-w="90"></div></div></div>
+          <div class="skill-line"><div class="sk-top"><span>Excel / data analysis</span><span>82</span></div><div class="sk-track"><div class="sk-fill" data-w="82"></div></div></div>
+          <div class="skill-line"><div class="sk-top"><span>Records / information systems</span><span>80</span></div><div class="sk-track"><div class="sk-fill" data-w="80"></div></div></div>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-pill"><b>Email</b><span>baoyitu@ln.hk</span></div>
+        <div class="contact-pill"><b>Phone</b><span>+852 69501859</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker reveal">Design process</span>
+    <h2 class="block-title reveal">How it was <em>made.</em></h2>
+    <div class="process-grid">
+      <div class="process-item reveal"><span class="num">01 / INSIGHT</span><h4>Who reads a resume</h4><p>Recruiters scan, not read. The layout puts identity and availability first, then groups evidence so a reader can find a fact in seconds.</p></div>
+      <div class="process-item reveal" style="--d:80ms"><span class="num">02 / SKETCH</span><h4>Layered sketch</h4><p>Paper thumbnails: hero block → four factual stats → two-column about → skill bars → timeline → contact. Named anchors became the navigation.</p></div>
+      <div class="process-item reveal" style="--d:160ms"><span class="num">03 / LOGIC</span><h4>Interaction logic</h4><p>Each section reveals once when it enters the viewport. Skill bars fill only when visible; the nav highlights the current section; scroll progress shows position.</p></div>
+      <div class="process-item reveal" style="--d:240ms"><span class="num">04 / DEBUG</span><h4>Parameters & fixes</h4><p>Reveal offset 26px / 0.7s; bar width 1.2s. Fixed nav overlap with 84px scroll padding, and hired prefers-reduced-motion fallbacks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0" id="finish">
+  <div class="wrap">
+    <div class="summary reveal">
+      <span class="kicker">Statement</span>
+      <h4>作品说明（约 200 字）</h4>
+      <p>这是一份可滚动浏览的动态网页简历。创作从求职场景的真实问题出发：招聘者往往快速扫读而非逐字阅读，因此作品把信息按「身份 — 能力 — 证据 — 联系」四层组织，让关键内容在几秒内被找到。设计过程先用手绘草图确定分区与阅读顺序，再将每个区块映射为命名锚点，形成清晰导航。交互逻辑强调克制：区块进入视口时淡入一次，技能条仅在可见时填充，顶部进度条与导航高亮同步反映阅读位置；同时设置减少动态效果的系统降级与打印样式，兼顾可访问性与实用。调试重点是固定导航遮挡与移动端横向溢出，分别通过滚动内边距与断点栅格修正。成品把规范的数据整理能力与视觉表达结合，既是一份简历，也是一次关于信息设计的练习。</p>
+    </div>
+  </div>
+</section>
+
+<footer class="page-foot wrap">
+  <a class="foot-link" href="game.html" data-nav data-label="TIDE RUNNER">Next work: Tide Runner →</a>
+  <span class="foot-note">Work 01 / 03</span>
+</footer>
+
+<script src="assets/shared.js"></script>
+</body>
+</html>

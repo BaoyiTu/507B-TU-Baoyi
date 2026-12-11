@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#fec5ce" />
+<title>Tide Runner · BAOYI TU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/shared.css" />
+</head>
+<body class="is-covered">
+
+<div class="curtain" aria-hidden="true">
+  <div class="curtain__half curtain__half--left"></div>
+  <div class="curtain__half curtain__half--right"></div>
+  <div class="curtain__mark">TIDE RUNNER</div>
+</div>
+
+<nav class="site-nav">
+  <a class="brand" href="index.html" data-nav data-label="HOME"><span class="brand-mark">T</span><span>BAOYI TU<small>PORTFOLIO 2026</small></span></a>
+  <div class="nav-right">
+    <a class="nav-link" href="#process">PROCESS</a>
+    <a class="nav-back" href="index.html" data-nav data-label="HOME">← Back to works</a>
+  </div>
+</nav>
+
+<div class="floaters" aria-hidden="true"></div>
+
+<header class="page-hero">
+  <div class="wrap">
+    <span class="kicker reveal">Work 02 · Browser Game</span>
+    <h1 class="reveal" style="--d:70ms">Tide <em>Runner.</em></h1>
+    <p class="page-lead reveal" style="--d:140ms">A first-person fishing game on the open sea. Cast from the deck of a trawler, read the water, and hold the line before it snaps.</p>
+    <div class="meta-strip reveal" style="--d:200ms"><span class="tag">Three.js</span><span class="tag">Vanilla JS</span><span class="tag">WebGL</span><span class="tag">No build step</span></div>
+  </div>
+</header>
+
+<section class="block" style="padding-top:10px">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">The final work · 成品 · playable now</span>
+      <h2 class="block-title" style="font-size:clamp(24px,3vw,34px)">Play it below</h2>
+      <div class="stage">
+        <div class="stage-bar"><i></i><i></i><i></i><span>TIDE RUNNER / OPEN WATER · 01</span></div>
+        <div class="game-frame">
+          <div class="frame-loading"><div><div class="spin"></div>Heading out to sea…</div></div>
+          <iframe src="game/index.html" title="Tide Runner - fishing game" data-loading allow="fullscreen; autoplay" loading="lazy"></iframe>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:20px">
+        <div class="process-grid">
+          <div><h4 style="font-family:var(--serif);color:var(--brown);margin:0 0 10px">How to play</h4>
+            <p style="font-size:13px;color:var(--muted);line-height:1.9;margin:0">Click Cast or press <strong style="color:var(--brown)">F</strong> to throw the line, and drag on the water to look around. When the float starts to move, hold <strong style="color:var(--brown)">Space</strong> or the button to reel — but watch the tension bar: let go when it turns red, or the line snaps.</p>
+          </div>
+          <div><h4 style="font-family:var(--serif);color:var(--brown);margin:0 0 10px">What to notice</h4>
+            <p style="font-size:13px;color:var(--muted);line-height:1.9;margin:0">Tension replaces click speed: reeling hard pulls the fish in but risks the line, so the loop is a rhythm of pull and release — the same rhythm a real trip has. A small fish travels along the line as you win ground.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0" id="process">
+  <div class="wrap">
+    <span class="kicker reveal">Design process</span>
+    <h2 class="block-title reveal">From rule to <em>feeling.</em></h2>
+    <div class="process-grid">
+      <div class="process-item reveal"><span class="num">01 / INSIGHT</span><h4>User insight</h4><p>Fishing is mostly waiting. The interesting part is not the catch but the moment something changes on the water — so the game is built around that pause and release.</p></div>
+      <div class="process-item reveal" style="--d:80ms"><span class="num">02 / SKETCH</span><h4>State sketch</h4><p>Five states were drawn first: idle → casting → waiting → fighting → caught. Each state maps to one button label and one line of status text.</p></div>
+      <div class="process-item reveal" style="--d:160ms"><span class="num">03 / LOGIC</span><h4>Interaction logic</h4><p>A cast flies for 0.8s and a bite arrives 4–11s later. Reeling adds 30% progress and 52% tension per second — 78% while the fish fights. Let go and tension falls 46%/s. At 100% tension the line snaps; at 100% progress the fish is landed.</p></div>
+      <div class="process-item reveal" style="--d:240ms"><span class="num">04 / BUILD</span><h4>Engineering notes</h4><p>Pixel ratio is capped at 1.75 and nothing is rebuilt per frame. The scene ships as plain ES modules with Three.js vendored, so there is no bundler between an idea and the browser.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="summary reveal">
+      <span class="kicker">Statement</span>
+      <h4>About this work</h4>
+      <p>Tide Runner is a small first-person fishing game that runs in the browser. You stand on the deck of a working trawler, cast into open water and wait. When the float starts to move the real game begins: the line carries tension, and the only way to land a fish is to reel in short bursts and ease off before it snaps. A small fish travels along a thin line as you win ground, so progress is something you watch rather than a percentage you read.</p>
+      <p>The scene is written from scratch in Three.js: a shader sky with drifting cloud, a six-wave ocean with analytic normals and a sun glitter path, and a modelled trawler with winch, nets and crates. The interface stays deliberately quiet — a name, a count, one line of text, one button — with paper cards and ink outlines borrowed from the illustration work elsewhere in this portfolio.</p>
+      <p>Nine species are weighted by rarity, from mackerel to a blue whale. Catches are stored locally, and a fish dex collects all nine as cut-out photographs, their backgrounds removed on my own machine with macOS Vision. Sound is synthesised with WebAudio, so there are no audio files. The whole build is plain ES modules with Three.js vendored: a static folder, no bundler, and one file to edit when the feel needs tuning.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="page-foot wrap">
+  <a class="foot-link" href="duck.html" data-nav data-label="RUBBER DUCK">Next work: Duck in a Drink →</a>
+  <span class="foot-note">Work 02 / 03</span>
+</footer>
+
+<script src="assets/shared.js"></script>
+</body>
+</html>

@@ -4,729 +4,146 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#fec5ce" />
-<meta name="description" content="Baoyi Tu · Interactive resume - International Business, Data Analysis and Creative Practice." />
-<title>BAOYI TU · Resume</title>
+<title>BAOYI TU · Portfolio 2026</title>
+<meta name="description" content="Interactive portfolio of Baoyi Tu — technology, art and culture in practice." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
-<style>
-/* ============ 基础与变量 ============ */
-:root{
-  --pink-50:#fff4f6;
-  --pink-100:#fec5ce;
-  --pink-400:#f8819b;
-  --amber:#dc9942;
-  --brown:#734025;
-  --ink:#4a2c1d;
-  --muted:#8a6a58;
-  --paper:#fffbf8;
-  --paper-2:#fff7f2;
-  --line:rgba(115,64,37,.14);
-  --shadow-sm:0 6px 24px rgba(115,64,37,.08);
-  --shadow-md:0 18px 50px rgba(115,64,37,.12);
-  --radius:20px;
-  --serif:"Playfair Display","Noto Serif SC",Georgia,"Songti SC",serif;
-  --sans:"DM Sans","Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer}
-::selection{background:var(--pink-100);color:var(--brown)}
-
-/* 背景纹理 */
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-  background:
-    radial-gradient(760px 480px at 88% 4%,rgba(254,197,206,.38),transparent 62%),
-    radial-gradient(600px 420px at 4% 42%,rgba(220,153,66,.14),transparent 64%),
-    radial-gradient(700px 520px at 92% 82%,rgba(248,129,155,.16),transparent 66%);
-}
-
-/* ============ 顶部导航 ============ */
-.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--pink-100),var(--pink-400),var(--amber));z-index:120;transition:width .1s linear}
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);background:rgba(255,251,248,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:height .35s ease,box-shadow .35s ease,border-color .35s ease}
-.nav.scrolled{height:64px;box-shadow:var(--shadow-sm);border-bottom-color:var(--line)}
-.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.08em;color:var(--brown);font-size:14px}
-.brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--brown);color:var(--pink-100);font-family:var(--serif);font-size:19px;font-weight:700;line-height:1;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06)}
-.brand small{display:block;font-size:9px;font-weight:600;letter-spacing:.18em;color:var(--muted);line-height:1}
-.nav-links{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
-.nav-links a{position:relative;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.04em;padding:6px 0;transition:color .25s}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;border-radius:2px;background:var(--pink-400);transition:width .3s ease}
-.nav-links a:hover,.nav-links a.active{color:var(--brown)}
-.nav-links a.active::after,.nav-links a:hover::after{width:100%}
-.nav-cta{display:flex;align-items:center;gap:10px}
-.print-btn{border:1px solid var(--line);background:transparent;color:var(--brown);border-radius:999px;padding:8px 15px;font-size:12px;font-weight:600;transition:background .25s,border-color .25s,transform .25s}
-.print-btn:hover{background:var(--pink-50);border-color:var(--pink-100);transform:translateY(-2px)}
-.menu-btn{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--paper);align-items:center;justify-content:center;flex-direction:column;gap:5px}
-.menu-btn span{width:17px;height:2px;background:var(--brown);border-radius:2px;transition:transform .3s,opacity .3s}
-.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.menu-btn.open span:nth-child(2){opacity:0}
-.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-/* ============ 通用版式 ============ */
-.wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
-section{padding:clamp(76px,10vw,132px) 0}
-.section-head{margin-bottom:clamp(36px,5vw,62px);max-width:720px}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--pink-400);margin-bottom:14px}
-.kicker::before{content:"";width:26px;height:2px;background:var(--pink-400);border-radius:2px}
-.section-title{font-family:var(--serif);font-size:clamp(34px,5vw,58px);line-height:1.15;color:var(--brown);margin:0 0 14px;font-weight:700;letter-spacing:-.02em}
-.section-title em{font-style:italic;color:var(--pink-400)}
-.section-sub{color:var(--muted);font-size:15px;max-width:600px;margin:0}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
-.reveal.in{opacity:1;transform:none}
-
-/* ============ 首屏 ============ */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-top:120px;padding-bottom:96px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:clamp(36px,6vw,90px);align-items:center;width:100%}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--brown);background:rgba(254,197,206,.42);border:1px solid var(--pink-100);padding:8px 15px;border-radius:999px;margin-bottom:26px}
-.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--pink-400);box-shadow:0 0 0 0 rgba(248,129,155,.6);animation:pulse 2.2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(248,129,155,0)}100%{box-shadow:0 0 0 0 rgba(248,129,155,0)}}
-.hero h1{font-family:var(--serif);font-size:clamp(52px,7.2vw,92px);line-height:1.06;letter-spacing:-.035em;color:var(--brown);margin:0 0 24px;font-weight:700}
-.hero h1 .line{display:block;overflow:hidden}
-.hero h1 .line>span{display:block;animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both}
-.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
-.hero h1 em{font-style:italic;color:var(--pink-400);position:relative;white-space:nowrap}
-.hero h1 em::after{content:"";position:absolute;left:2px;right:2px;bottom:4px;height:10px;background:rgba(254,197,206,.55);z-index:-1;border-radius:40%;transform:rotate(-1deg)}
-@keyframes riseIn{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
-.hero-intro{max-width:540px;color:var(--muted);font-size:16px;margin:0 0 34px;line-height:1.9}
-.hero-intro strong{color:var(--brown);font-weight:600}
-.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 24px;font-size:14px;font-weight:600;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s;border:1px solid transparent}
-.btn-primary{background:var(--brown);color:#fff8f4;box-shadow:0 10px 26px rgba(115,64,37,.22)}
-.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(115,64,37,.3)}
-.btn-primary .arrow{transition:transform .3s}
-.btn-primary:hover .arrow{transform:translateX(4px)}
-.btn-ghost{background:rgba(255,255,255,.6);border-color:var(--line);color:var(--brown)}
-.btn-ghost:hover{transform:translateY(-3px);background:#fff;border-color:var(--pink-100)}
-
-/* 首屏右侧视觉 */
-.hero-art{position:relative;height:min(560px,68vw);min-height:400px;display:grid;place-items:center}
-.blob{position:absolute;border-radius:46% 54% 60% 40%/52% 44% 56% 48%;animation:float 9s ease-in-out infinite}
-.blob-1{width:min(92%,420px);aspect-ratio:1;background:linear-gradient(145deg,var(--pink-100),var(--pink-400));opacity:.72;top:2%;right:-2%;animation-delay:-1s}
-.blob-2{width:min(72%,320px);aspect-ratio:1;background:linear-gradient(145deg,var(--amber),#f4bf7b);opacity:.42;bottom:-4%;left:-6%;animation-delay:-4s;animation-duration:11s}
-@keyframes float{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-14px,-22px) rotate(7deg)}}
-.art-card{position:relative;z-index:2;width:min(78%,340px);background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow-md);border-radius:24px;padding:28px;transform:rotate(-3deg);animation:tilt 8s ease-in-out infinite}
-@keyframes tilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(1.5deg)}}
-.art-card .card-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--muted);margin-bottom:22px}
-.art-card .card-top span:last-child{color:var(--pink-400)}
-.art-lines{display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
-.art-lines i{height:8px;border-radius:8px;background:linear-gradient(90deg,rgba(115,64,37,.2),rgba(115,64,37,.05));display:block}
-.art-lines i:nth-child(1){width:88%}.art-lines i:nth-child(2){width:66%}.art-lines i:nth-child(3){width:76%}.art-lines i:nth-child(4){width:44%}
-.art-chip{display:inline-block;background:var(--pink-50);border:1px solid var(--pink-100);border-radius:999px;padding:7px 13px;font-size:11px;font-weight:600;color:var(--brown)}
-.art-stamp{position:absolute;z-index:3;right:0;bottom:9%;width:118px;height:118px;border-radius:50%;border:2px dashed var(--brown);display:grid;place-items:center;text-align:center;transform:rotate(13deg);background:rgba(255,251,248,.82);animation:spinSlow 26s linear infinite}
-.art-stamp span{font-family:var(--serif);font-size:11px;line-height:1.5;color:var(--brown);font-weight:600;animation:spinSlow 26s linear infinite reverse}
-@keyframes spinSlow{to{transform:rotate(373deg)}}
-.hero-mini-duck{position:absolute;z-index:4;left:2%;top:12%;width:78px;animation:bob 3.4s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(4deg)}}
-
-/* 数据条 */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(58px,8vw,96px)}
-.stat{padding:26px 20px 26px 0;position:relative}
-.stat+.stat{padding-left:28px;border-left:1px solid var(--line)}
-.stat-label{font-size:10px;letter-spacing:.18em;font-weight:700;color:var(--pink-400);text-transform:uppercase;margin-bottom:8px}
-.stat-value{font-family:var(--serif);font-size:clamp(16px,1.7vw,21px);color:var(--brown);font-weight:600;line-height:1.35}
-.scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
-.scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--pink-400),transparent);animation:scrollLine 2s ease-in-out infinite}
-@keyframes scrollLine{0%,100%{opacity:.35;transform:scaleY(.6);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}}
-
-/* ============ 关于 ============ */
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
-.about-lead{font-family:var(--serif);font-size:clamp(23px,2.8vw,32px);line-height:1.6;color:var(--brown);margin:0 0 22px;font-weight:600}
-.about-lead em{font-style:italic;color:var(--pink-400)}
-.about-text p{color:var(--muted);font-size:15px;margin:0 0 16px;line-height:1.95}
-.about-text p strong{color:var(--ink);font-weight:600}
-.tag-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-.tag{font-size:11px;font-weight:600;color:var(--brown);background:var(--pink-50);border:1px solid var(--pink-100);border-radius:999px;padding:7px 14px;transition:transform .25s,background .25s}
-.tag:hover{transform:translateY(-3px);background:var(--pink-100)}
-.fact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,3vw,34px);box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
-.fact-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--pink-100),var(--pink-400),var(--amber))}
-.fact-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px dashed var(--line)}
-.fact-item:last-child{border-bottom:0;padding-bottom:0}
-.fact-item:first-child{padding-top:4px}
-.fact-num{font-family:var(--serif);font-size:22px;color:var(--pink-400);min-width:34px;line-height:1.2}
-.fact-body b{display:block;font-size:14px;color:var(--brown);margin-bottom:2px}
-.fact-body span{font-size:13px;color:var(--muted)}
-
-/* ============ 技能 ============ */
-.skills-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,70px)}
-.skill-intro{color:var(--muted);font-size:15px;margin:-8px 0 30px;max-width:520px}
-.skill{margin-bottom:26px}
-.skill-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
-.skill-name{font-size:14px;font-weight:600;color:var(--brown)}
-.skill-val{font-family:var(--serif);font-size:15px;color:var(--pink-400);font-weight:700}
-.skill-track{height:8px;border-radius:99px;background:rgba(115,64,37,.09);overflow:hidden}
-.skill-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink-100),var(--pink-400));transition:width 1.35s cubic-bezier(.2,.8,.2,1)}
-.skill:nth-child(2n) .skill-fill{background:linear-gradient(90deg,#f6d3a6,var(--amber))}
-.award{display:flex;align-items:center;gap:14px;background:linear-gradient(120deg,rgba(254,197,206,.35),rgba(220,153,66,.18));border:1px solid var(--pink-100);border-radius:16px;padding:18px 20px;margin-top:8px}
-.award-icon{width:42px;height:42px;flex:none;border-radius:12px;background:var(--brown);color:var(--pink-100);display:grid;place-items:center;font-size:20px}
-.award b{display:block;font-size:14px;color:var(--brown)}
-.award span{font-size:12px;color:var(--muted)}
-.tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.tool{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .35s,box-shadow .35s,border-color .35s;position:relative;overflow:hidden}
-.tool::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:var(--pink-50);right:-30px;bottom:-40px;transition:transform .4s}
-.tool:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);border-color:var(--pink-100)}
-.tool:hover::after{transform:scale(1.5)}
-.tool-ico{font-size:22px;margin-bottom:12px;display:block;position:relative;z-index:1}
-.tool h4{margin:0 0 6px;font-size:14px;color:var(--brown);position:relative;z-index:1}
-.tool p{margin:0;font-size:12px;color:var(--muted);line-height:1.7;position:relative;z-index:1}
-
-/* ============ 经历时间线 ============ */
-.timeline{position:relative;padding-left:clamp(26px,4vw,46px)}
-.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--pink-100),var(--amber),transparent)}
-.time-item{position:relative;padding-bottom:clamp(34px,4vw,52px)}
-.time-item:last-child{padding-bottom:0}
-.time-item::before{content:"";position:absolute;left:calc(-1 * clamp(26px,4vw,46px) + 4px);top:8px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--pink-400);box-shadow:0 0 0 5px rgba(254,197,206,.35);transition:transform .4s}
-.time-item:hover::before{transform:scale(1.25)}
-.time-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:9px}
-.time-date{font-family:"DM Sans",sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--pink-400);background:var(--pink-50);border-radius:999px;padding:5px 12px}
-.time-type{font-size:11px;color:var(--muted);letter-spacing:.06em}
-.time-title{font-family:var(--serif);font-size:clamp(20px,2.4vw,27px);color:var(--brown);margin:0 0 10px;font-weight:600;line-height:1.4}
-.time-title small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0}
-.time-desc{color:var(--muted);font-size:14px;line-height:1.9;margin:0;max-width:760px}
-.time-desc+.time-desc{margin-top:4px}
-.time-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.time-tags span{font-size:11px;font-weight:600;color:var(--brown);background:rgba(220,153,66,.12);border:1px solid rgba(220,153,66,.2);padding:5px 11px;border-radius:8px}
-
-/* ============ 项目 ============ */
-.projects-grid{display:grid;grid-template-columns:1fr;gap:clamp(22px,3vw,34px)}
-.project-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .4s,box-shadow .4s}
-.project-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.project-body{padding:clamp(24px,3.4vw,42px)}
-.project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:14px}
-.project-title{font-family:var(--serif);font-size:clamp(25px,3.2vw,36px);line-height:1.25;color:var(--brown);margin:0;font-weight:700}
-.project-title em{font-style:italic;color:var(--pink-400)}
-.project-desc{color:var(--muted);font-size:14px;line-height:1.9;max-width:760px;margin:0 0 18px}
-.project-tags{display:flex;flex-wrap:wrap;gap:8px}
-.project-tags span{font-size:11px;font-weight:600;color:var(--brown);border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:6px 13px}
-.project-index{font-family:var(--serif);font-size:clamp(40px,6vw,72px);line-height:.9;color:rgba(254,197,206,.7);font-weight:700;user-select:none}
-
-/* 论文项目视觉 */
-.research-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
-.research-cell{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:18px}
-.research-cell b{display:block;font-family:var(--serif);font-size:19px;color:var(--amber);margin-bottom:4px}
-.research-cell span{font-size:12px;color:var(--muted)}
-
-/* 游戏窗口 */
-.game-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(24px,3vw,40px);align-items:start;margin-top:28px}
-.game-window{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0d1b24;box-shadow:0 22px 50px rgba(115,64,37,.18)}
-.window-bar{height:38px;background:#f7f0ea;display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line)}
-.window-bar i{width:9px;height:9px;border-radius:50%;background:var(--pink-100)}
-.window-bar i:nth-child(2){background:var(--amber)}
-.window-bar i:nth-child(3){background:#b9cdb0}
-.window-bar span{font-size:10px;letter-spacing:.12em;color:var(--muted);margin-left:8px;font-weight:600}
-.window-bar a{margin-left:auto;font-size:11px;color:var(--brown);font-weight:600;display:flex;align-items:center;gap:5px}
-.window-bar a:hover{color:var(--pink-400)}
-.game-frame{position:relative;aspect-ratio:16/10;min-height:380px;background:linear-gradient(180deg,#c9e7eb,#8fc0cb)}
-.game-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.game-loading{position:absolute;inset:0;display:grid;place-items:center;color:#42616b;font-size:12px;letter-spacing:.16em;font-weight:600;gap:12px;background:linear-gradient(180deg,#d7ecf0,#a8d2d8)}
-.game-loading .spinner{width:28px;height:28px;border:3px solid rgba(115,64,37,.18);border-top-color:var(--brown);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 10px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.howto h4{font-family:var(--serif);font-size:18px;color:var(--brown);margin:0 0 14px}
-.howto ol{list-style:none;counter-reset:step;margin:0;padding:0}
-.howto li{counter-increment:step;position:relative;padding:0 0 18px 42px;font-size:13px;color:var(--muted);line-height:1.7}
-.howto li::before{content:counter(step);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:9px;background:var(--pink-50);border:1px solid var(--pink-100);color:var(--pink-400);font-weight:700;font-size:12px;display:grid;place-items:center}
-.howto li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:4px;width:1px;background:var(--line)}
-.howto li b{display:block;color:var(--brown);font-size:13px;margin-bottom:2px}
-.key{display:inline-block;font-family:"DM Sans",monospace;font-size:10px;font-weight:700;background:var(--brown);color:var(--pink-100);border-radius:5px;padding:2px 6px;margin:0 2px}
-.tech-line{border-top:1px solid var(--line);padding-top:16px;margin-top:2px;font-size:11px;color:var(--muted);letter-spacing:.05em}
-.tech-line b{color:var(--brown)}
-
-/* 鸭子项目 */
-.duck-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,3vw,40px);align-items:center;margin-top:28px}
-.duck-stage{position:relative;aspect-ratio:1.28;min-height:270px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#fff1f4,#fbdccd 62%,#f7c9a0);border:1px solid var(--pink-100);display:grid;place-items:center}
-.duck-stage::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 18px,transparent 18px 36px);mask-image:linear-gradient(transparent,#000);opacity:.6}
-.duck-stage::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1px dashed rgba(115,64,37,.18);top:-90px;right:-70px}
-.glass{position:relative;width:min(48%,205px);height:62%;margin-top:14%;border:3px solid rgba(255,255,255,.85);border-top:0;border-radius:8px 8px 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(248,129,155,.3));box-shadow:inset 0 -12px 24px rgba(220,153,66,.18),0 16px 30px rgba(115,64,37,.14);backdrop-filter:blur(2px)}
-.glass::before{content:"";position:absolute;left:8%;right:8%;top:16%;bottom:4%;border-radius:4px 4px 34px 34px;background:linear-gradient(180deg,rgba(254,197,206,.5),rgba(220,153,66,.45))}
-.straw{position:absolute;width:8px;height:58%;top:-32%;left:58%;background:repeating-linear-gradient(45deg,var(--pink-400) 0 8px,#fff 8px 16px);border-radius:5px;transform:rotate(9deg);z-index:3}
-.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.65);animation:rise 4.5s ease-in infinite;bottom:10%}
-.bubble.b1{width:11px;height:11px;left:24%;animation-delay:0s}
-.bubble.b2{width:7px;height:7px;left:62%;animation-delay:1.4s}
-.bubble.b3{width:14px;height:14px;left:42%;animation-delay:2.8s}
-@keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-150px);opacity:0}}
-.rubber-duck{position:absolute;z-index:4;top:20%;left:50%;width:104px;height:104px;transform:translateX(-50%);animation:duckBob 3.2s ease-in-out infinite}
-@keyframes duckBob{0%,100%{transform:translate(-50%,0) rotate(-3deg)}50%{transform:translate(-50%,-11px) rotate(3deg)}}
-.duck-body{position:absolute;bottom:6px;left:8px;width:86px;height:52px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#f6c77d,var(--amber) 70%);box-shadow:inset -8px -8px 14px rgba(115,64,37,.16)}
-.duck-body::after{content:"";position:absolute;width:40px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.5);right:5px;top:8px;transform:rotate(-12deg)}
-.duck-head{position:absolute;top:4px;left:22px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f8cf8b,var(--amber) 72%);box-shadow:inset -5px -6px 10px rgba(115,64,37,.14)}
-.duck-beak{position:absolute;top:24px;left:6px;width:24px;height:13px;background:linear-gradient(180deg,#f9a2a8,var(--pink-400));clip-path:polygon(0 0,100% 22%,100% 78%,0 100%);border-radius:4px}
-.duck-eye{position:absolute;top:18px;left:40px;width:7px;height:7px;border-radius:50%;background:var(--brown);box-shadow:1px 1px 0 rgba(255,255,255,.7) inset}
-.duck-cheek{position:absolute;top:30px;left:27px;width:12px;height:7px;border-radius:50%;background:rgba(248,129,155,.5)}
-.duck-caption{position:absolute;bottom:14px;left:16px;font-size:10px;letter-spacing:.14em;color:var(--brown);font-weight:700;opacity:.7}
-.duck-info h4{font-family:var(--serif);font-size:21px;color:var(--brown);margin:0 0 12px}
-.duck-info p{font-size:13px;color:var(--muted);line-height:1.9;margin:0 0 14px}
-.duck-embed{border-radius:13px;overflow:hidden;border:1px solid var(--line);background:#d7ecf0;position:relative;aspect-ratio:16/10}
-.duck-embed iframe{width:100%;height:100%;border:0;display:block}
-.credit{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.6}
-.credit a{color:var(--pink-400);font-weight:600;border-bottom:1px solid currentColor}
-.credit a:hover{color:var(--brown)}
-
-/* ============ 联系 ============ */
-.contact{position:relative;overflow:hidden}
-.contact::before{content:"";position:absolute;left:50%;top:50%;width:min(900px,110vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(254,197,206,.4),transparent 66%);pointer-events:none}
-.contact-inner{position:relative;text-align:center;max-width:760px;margin-inline:auto}
-.contact-title{font-family:var(--serif);font-size:clamp(45px,7vw,82px);line-height:1.1;color:var(--brown);margin:0 0 18px;letter-spacing:-.03em}
-.contact-title em{font-style:italic;color:var(--pink-400)}
-.contact-desc{color:var(--muted);font-size:15px;margin:0 0 40px}
-.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
-.contact-card{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 24px;min-width:270px;text-align:left;box-shadow:var(--shadow-sm);transition:transform .35s,box-shadow .35s,border-color .35s}
-.contact-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md);border-color:var(--pink-100)}
-.contact-icon{width:42px;height:42px;border-radius:12px;background:var(--pink-50);color:var(--pink-400);display:grid;place-items:center;font-size:18px;flex:none}
-.contact-card b{display:block;font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
-.contact-card span{font-size:14px;font-weight:600;color:var(--brown)}
-.copy-btn{margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:10px;font-weight:700;color:var(--muted);transition:background .25s,color .25s}
-.copy-btn:hover{background:var(--pink-50);color:var(--brown)}
-.footer{border-top:1px solid var(--line);margin-top:clamp(60px,8vw,100px);padding:26px 0 34px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:600}
-
-/* 回到顶部 */
-.to-top{position:fixed;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;background:var(--brown);color:var(--pink-100);border:0;display:grid;place-items:center;font-size:18px;box-shadow:0 10px 24px rgba(115,64,37,.28);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s;z-index:90}
-.to-top.show{opacity:1;pointer-events:auto;transform:none}
-.to-top:hover{transform:translateY(-4px)}
-
-/* ============ 响应式 ============ */
-@media(max-width:980px){
-  .hero-grid{grid-template-columns:1fr;gap:40px}
-  .hero-art{height:380px;min-height:0;order:-1}
-  .art-card{width:min(60%,290px)}
-  .about-grid,.skills-layout,.game-layout,.duck-layout{grid-template-columns:1fr}
-  .hero{padding-top:130px}
-  .scroll-hint{display:none}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}
-  .stat:nth-child(4){border-top:1px solid var(--line)}
-}
-@media(max-width:720px){
-  .wrap{width:min(100% - 36px,1160px)}
-  .nav-links{position:fixed;inset:64px 0 auto;flex-direction:column;align-items:stretch;gap:0;background:rgba(255,251,248,.97);backdrop-filter:blur(18px);padding:10px 20px 22px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-md);transform:translateY(-130%);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
-  .nav-links.open{transform:none;opacity:1;pointer-events:auto}
-  .nav-links a{padding:14px 4px;border-bottom:1px dashed var(--line);font-size:14px}
-  .nav-links a::after{display:none}
-  .menu-btn{display:flex}
-  .print-btn{display:none}
-  .hero{min-height:auto;padding-top:112px;padding-bottom:70px}
-  .hero-art{height:310px}
-  .art-card{width:min(66%,240px);padding:20px}
-  .art-stamp{width:92px;height:92px;bottom:4%}
-  .hero-mini-duck{width:60px;left:0;top:6%}
-  .hero h1{font-size:clamp(46px,12vw,64px)}
-  .stats{margin-top:56px}
-  .stat{padding:20px 10px 20px 0}
-  .stat+.stat{padding-left:16px}
-  .tool-grid{grid-template-columns:1fr 1fr}
-  .research-strip{grid-template-columns:1fr}
-  .game-frame{min-height:300px;aspect-ratio:4/3}
-  .duck-stage{min-height:240px}
-  .contact-links{flex-direction:column;align-items:stretch}
-  .contact-card{min-width:0;width:100%}
-}
-@media(max-width:420px){
-  .tool-grid{grid-template-columns:1fr}
-  .hero-art{height:260px}
-  .art-card{width:72%}
-  .hero h1{font-size:44px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .reveal{opacity:1;transform:none}
-}
-
-/* 打印样式 */
-@media print{
-  .nav,.to-top,.scroll-progress,.hero-art,.scroll-hint,.game-window,.duck-embed,.copy-btn{display:none!important}
-  body{background:#fff;color:#000}
-  section{padding:24px 0;break-inside:avoid}
-  .reveal{opacity:1;transform:none}
-  .hero{min-height:0;padding:20px 0}
-  .stats,.timeline,.project-card{break-inside:avoid}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/shared.css" />
 </head>
-<body>
+<body class="is-covered">
 
-<div class="scroll-progress" id="progress"></div>
+<!-- 斜切幕布过场 -->
+<div class="curtain" aria-hidden="true">
+  <div class="curtain__half curtain__half--left"></div>
+  <div class="curtain__half curtain__half--right"></div>
+  <div class="curtain__mark">PORTFOLIO</div>
+</div>
 
-<!-- ============ 导航 ============ -->
-<nav class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="返回首页">
-    <span class="brand-mark">T</span>
-    <span>BAOYI TU<small>DYNAMIC RESUME</small></span>
+<nav class="site-nav">
+  <a class="brand" href="index.html" data-nav data-label="HOME">
+    <span class="brand-mark">T</span><span>BAOYI TU<small>PORTFOLIO 2026</small></span>
   </a>
-  <div class="nav-links" id="navLinks">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <div class="nav-cta">
-    <button class="print-btn" id="printBtn" type="button">Print ↗</button>
-    <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="nav-right">
+    <a class="nav-link" href="#works">WORKS</a>
+    <a class="nav-link" href="mailto:baoyitu@ln.hk">CONTACT</a>
   </div>
 </nav>
 
-<!-- ============ 首屏 ============ -->
-<header class="hero" id="top">
+<div class="floaters" aria-hidden="true"></div>
+
+<header class="hero">
   <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow reveal"><span class="pulse"></span>OPEN TO OPPORTUNITIES · CLASS OF 2026</span>
-        <h1>
-          <span class="line"><span>Get it right.</span></span>
-          <span class="line"><span><em>Get it done.</em></span></span>
-        </h1>
-        <p class="hero-intro reveal" style="--d:220ms">
-          Hi, I'm <strong>Baoyi Tu</strong>, a 2026 International Business graduate from Central South University of Forestry and Technology. I organize messy information into clean deliverables, write documents people can rely on, and find clear answers in data.
-        </p>
-        <div class="hero-actions reveal" style="--d:340ms">
-          <a class="btn btn-primary" href="#projects">View my work <span class="arrow">→</span></a>
-          <a class="btn btn-ghost" href="#contact">Get in touch ↗</a>
-        </div>
-      </div>
-
-      <div class="hero-art reveal" style="--d:180ms">
-        <span class="blob blob-1" data-parallax="0.02"></span>
-        <span class="blob blob-2" data-parallax="0.035"></span>
-        <div class="art-card" data-parallax="0.015">
-          <div class="card-top"><span>PROFILE / 001</span><span>● AVAILABLE</span></div>
-          <div class="art-lines"><i></i><i></i><i></i><i></i></div>
-          <span class="art-chip">International Business × Data × Creative Practice</span>
-        </div>
-        <svg class="hero-mini-duck" viewBox="0 0 100 100" aria-hidden="true">
-          <ellipse cx="48" cy="70" rx="36" ry="21" fill="#dc9942"/>
-          <circle cx="60" cy="42" r="23" fill="#e8a94f"/>
-          <path d="M37 43 L17 49 L37 57 Z" fill="#f8819b"/>
-          <circle cx="67" cy="37" r="3.4" fill="#734025"/>
-          <ellipse cx="52" cy="49" rx="6" ry="3.5" fill="#f8819b" opacity=".55"/>
-        </svg>
-        <div class="art-stamp"><span>BAOYI<br />TU · 2026</span></div>
-      </div>
-    </div>
-
-    <div class="stats reveal" style="--d:420ms">
-      <div class="stat"><div class="stat-label">Education</div><div class="stat-value">CSUFT · Class of 2026</div></div>
-      <div class="stat"><div class="stat-label">Focus</div><div class="stat-value">Int'l Business / Cross-border</div></div>
-      <div class="stat"><div class="stat-label">Experience</div><div class="stat-value">4 Internships & Projects</div></div>
-      <div class="stat"><div class="stat-label">Now</div><div class="stat-value">Open to opportunities</div></div>
+    <span class="kicker reveal">Course Portfolio · Technology / Art / Culture</span>
+    <h1 class="reveal" style="--d:80ms">Made to be<br /><em>explored.</em></h1>
+    <p class="hero-lead reveal" style="--d:160ms">
+      I'm <strong>Baoyi Tu</strong>, an International Business graduate who likes building things on the web.
+      This portfolio collects a series of practice works — a resume you can scroll, a fishing game you can play,
+      and a small 3D animation — connected by one idea: <strong>making complex things feel simple.</strong>
+    </p>
+    <div class="hero-actions reveal" style="--d:240ms">
+      <a class="btn btn-primary" href="#works" data-nav data-label="WORKS">View works <span>→</span></a>
+      <a class="btn btn-ghost" href="resume.html" data-nav data-label="RESUME">About me ↗</a>
     </div>
   </div>
-  <div class="scroll-hint"><span>SCROLL</span><i></i></div>
+  <div class="scroll-cue"><span>SCROLL</span><i></i></div>
 </header>
 
-<!-- ============ 关于 ============ -->
-<section id="about">
+<section class="works" id="works">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="kicker">01 / About me</span>
-      <h2 class="section-title">Careful in life,<br><em>thorough at work.</em></h2>
-      <p class="section-sub">Turning standards, data and real business contexts into work people can count on.</p>
+      <span class="kicker">Selected works / 03</span>
+      <h2 class="section-title">Three pieces,<br /><em>one practice.</em></h2>
+      <p class="hero-lead" style="font-size:15px">Each work is a page of its own. Click a card to transition into the work, its process notes and a short statement.</p>
     </div>
-    <div class="about-grid">
-      <div class="about-text reveal" style="--d:90ms">
-        <p class="about-lead">My strength is turning <em>data, rules and business context</em> into work that is clear and ready to hand over.</p>
-        <p>I studied International Trade Practice, International Commercial Law, Business English, Business Data Analysis, International Finance and Negotiation. I care about accuracy, and I pick up new processes and rules quickly.</p>
-        <p>Outside business and data work, I use <strong>Photoshop</strong> for article illustrations, competition posters and e-commerce product images - covers, retouching, colour grading and complex masks. I also edit<strong>video</strong>and can take a short video from edit to publish on my own.</p>
-        <div class="tag-row">
-          <span class="tag">Detail-oriented</span><span class="tag">Data-minded</span><span class="tag">Clean documentation</span>
-          <span class="tag">Cross-team</span><span class="tag">Visual storytelling</span>
+
+    <div class="work-grid">
+      <!-- Resume -->
+      <a class="work-card reveal" href="resume.html" data-nav data-label="RESUME" style="--d:60ms">
+        <div class="work-visual work-visual--resume">
+          <span class="work-num">01</span>
+          <svg class="work-icon" viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="22" y="12" width="56" height="76" rx="8" fill="#fff" opacity=".92"/>
+            <rect x="32" y="26" width="30" height="5" rx="2.5" fill="#734025"/>
+            <rect x="32" y="40" width="36" height="4" rx="2" fill="#f8819b"/>
+            <rect x="32" y="50" width="36" height="4" rx="2" fill="#dc9942"/>
+            <rect x="32" y="60" width="24" height="4" rx="2" fill="#fec5ce"/>
+            <circle cx="70" cy="76" r="10" fill="#f8819b"/>
+          </svg>
         </div>
-      </div>
-      <div class="fact-card reveal" style="--d:180ms">
-        <div class="fact-item"><div class="fact-num">01</div><div class="fact-body"><b>Foundation</b><span>BBA in International Business · Trade / Finance / Data</span></div></div>
-        <div class="fact-item"><div class="fact-num">02</div><div class="fact-body"><b>Hands-on</b><span>Trade, finance, banking and notary practice</span></div></div>
-        <div class="fact-item"><div class="fact-num">03</div><div class="fact-body"><b>Languages</b><span>IELTS 5.5 · CET-4 450 · Business English writing</span></div></div>
-        <div class="fact-item"><div class="fact-num">04</div><div class="fact-body"><b>Creative</b><span>Photoshop · Video editing · Web interaction</span></div></div>
-      </div>
+        <div class="work-body">
+          <div class="work-cat">Interactive Resume · Web</div>
+          <h3 class="work-name">A resume that moves</h3>
+          <p class="work-desc">An animated single-page resume with scroll reveals, skill meters and a printable layout.</p>
+          <div class="work-tags"><span>HTML/CSS</span><span>Interaction</span><span>Design</span></div>
+        </div>
+        <span class="work-enter">→</span>
+      </a>
+
+      <!-- Game -->
+      <a class="work-card reveal" href="game.html" data-nav data-label="TIDE RUNNER" style="--d:140ms">
+        <div class="work-visual work-visual--game">
+          <span class="work-num">02</span>
+          <svg class="work-icon" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M12 66 Q30 58 50 66 T88 66 L88 82 Q50 90 12 82 Z" fill="#fec5ce"/>
+            <path d="M50 60 L50 20" stroke="#734025" stroke-width="4" stroke-linecap="round"/>
+            <path d="M50 20 Q68 22 74 40 Q62 34 50 32 Z" fill="#f8819b"/>
+            <circle cx="50" cy="18" r="6" fill="#dc9942"/>
+            <path d="M26 74 q8 -6 16 0 q8 6 16 0 q8 -6 16 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-cat">Browser Game · Three.js</div>
+          <h3 class="work-name">Tide Runner</h3>
+          <p class="work-desc">A first-person fishing game on a working trawler: cast, read the water, and hold the line under tension. Nine species, saved catches, and a fish dex of cut-out photographs.</p>
+          <div class="work-tags"><span>Three.js</span><span>WebGL</span><span>Game</span></div>
+        </div>
+        <span class="work-enter">→</span>
+      </a>
+
+      <!-- Duck -->
+      <a class="work-card reveal" href="duck.html" data-nav data-label="RUBBER DUCK" style="--d:220ms">
+        <div class="work-visual work-visual--duck">
+          <span class="work-num">03</span>
+          <svg class="work-icon" viewBox="0 0 100 100" aria-hidden="true">
+            <ellipse cx="48" cy="70" rx="34" ry="20" fill="#dc9942"/>
+            <circle cx="60" cy="44" r="22" fill="#e8a94f"/>
+            <path d="M38 45 L18 51 L38 58 Z" fill="#f8819b"/>
+            <circle cx="67" cy="39" r="3.5" fill="#734025"/>
+            <ellipse cx="52" cy="52" rx="6" ry="3.5" fill="#f8819b" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-cat">3D Animation · Sketchfab</div>
+          <h3 class="work-name">Duck in a Drink</h3>
+          <p class="work-desc">A rubber duck floating in a drink — a CSS animation study paired with an embedded 3D model.</p>
+          <div class="work-tags"><span>CSS Motion</span><span>3D</span><span>Study</span></div>
+        </div>
+        <span class="work-enter">→</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ============ 技能 ============ -->
-<section id="skills">
+<section class="block" style="padding-top:0">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker">02 / Skills</span>
-      <h2 class="section-title">Skills you can<br><em>actually see.</em></h2>
-    </div>
-    <div class="skills-layout">
-      <div class="reveal">
-        <p class="skill-intro">I care about accuracy and learn new processes fast. Here are the skills I bring to business work.</p>
-        <div class="skill" data-value="88"><div class="skill-top"><span class="skill-name">Cross-border documents / Proofreading</span><span class="skill-val">88</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-        <div class="skill" data-value="90"><div class="skill-top"><span class="skill-name">Export trade research</span><span class="skill-val">90</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-        <div class="skill" data-value="82"><div class="skill-top"><span class="skill-name">Excel / Business data analysis</span><span class="skill-val">82</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-        <div class="skill" data-value="80"><div class="skill-top"><span class="skill-name">Records / Information systems</span><span class="skill-val">80</span></div><div class="skill-track"><div class="skill-fill"></div></div></div>
-        <div class="award"><div class="award-icon">✦</div><div><b>Third Prize · Cross-border E-commerce Data Analysis</b><span>October 2024</span></div></div>
-      </div>
-      <div class="tool-grid reveal" style="--d:120ms">
-        <div class="tool"><h4>Photoshop & Visual Design</h4><p>Article illustrations, competition posters, product images; covers, retouching, colour grading and complex masks.</p></div>
-        <div class="tool"><h4>Video Editing</h4><p>Short-form editing and publishing, with a feel for pacing and reach.</p></div>
-        <div class="tool"><h4>Computer Level 2</h4><p>Confident with office tools for data, documents and information management.</p></div>
-        <div class="tool"><h4>Languages</h4><p>IELTS 5.5 · CET-4 450; comfortable with business writing and cross-border communication.</p></div>
-      </div>
+    <div class="panel reveal">
+      <span class="kicker">The through-line</span>
+      <h2 class="block-title">Technology <em>+</em> Art <em>+</em> Culture</h2>
+      <p style="color:var(--muted);font-size:15px;line-height:1.95;max-width:840px;margin:0">
+        These works are connected by how they handle information. The resume turns structured data into an experience;
+        the game turns rules into a feeling of anticipation; the duck study turns a simple object into motion and play.
+        Each one starts with a real observation, moves through sketches and interaction logic, and ends as something you can open in a browser.
+      </p>
     </div>
   </div>
 </section>
 
-<!-- ============ 经历 ============ -->
-<section id="experience">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker">03 / Experience</span>
-      <h2 class="section-title">Education &amp; <em>Experience.</em></h2>
-      <p class="section-sub">From campus to the workplace, across four different kinds of business setting.</p>
-    </div>
-    <div class="timeline">
-      <div class="time-item reveal">
-        <div class="time-meta"><span class="time-date">2022.09 — 2026.06</span><span class="time-type">Education · Hunan</span></div>
-        <h3 class="time-title">Central South University of Forestry and Technology <small>BBA, International Business</small></h3>
-        <p class="time-desc">Coursework: International Trade Practice, International Commercial Law, Business English, Business Data Analysis, International Finance, International Business Negotiation, International Economics, Customs Clearance and Freight Forwarding.</p>
-        <div class="time-tags"><span>International Business</span><span>Data Analysis</span><span>Cross-border Operations</span></div>
-      </div>
-      <div class="time-item reveal">
-        <div class="time-meta"><span class="time-date">2023.12 — 2024.03</span><span class="time-type">Internship · Zhuhai</span></div>
-        <h3 class="time-title">Zhuhai Xunming International Trade Co., Ltd. <small>Product Assistant</small></h3>
-        <p class="time-desc">Supported the product manager in collecting and analysing product information - specifications, pricing and market trends. Maintained the product database to keep records accurate and current.</p>
-        <p class="time-desc">Built hands-on skill in information gathering, database upkeep and data management, and developed a sharper sense of the market.</p>
-        <div class="time-tags"><span>Research</span><span>Database Upkeep</span><span>Market Insight</span></div>
-      </div>
-      <div class="time-item reveal">
-        <div class="time-meta"><span class="time-date">2023.12 — 2024.01 · 2024.05 — 2024.08</span><span class="time-type">Internship · Zhuhai</span></div>
-        <h3 class="time-title">Zhuhai Huazi Financial Services Co., Ltd. <small>Financial Data Analyst</small></h3>
-        <p class="time-desc">Monitored daily cash flow and prepared funding plans to keep funds safe and productive. Assisted with bank accounts, transfers and FX transactions to improve fund allocation.</p>
-        <p class="time-desc">Learned to forecast cash movements and build funding plans, strengthening my financial operations skills and understanding of capital efficiency.</p>
-        <div class="time-tags"><span>Cash Flow</span><span>FX Transactions</span><span>Funding Plans</span></div>
-      </div>
-      <div class="time-item reveal">
-        <div class="time-meta"><span class="time-date">2025.02 — 2025.03</span><span class="time-type">Internship · Banking</span></div>
-        <h3 class="time-title">China Everbright Bank <small>Financial Assistant</small></h3>
-        <p class="time-desc">Learned and assisted with personal and corporate deposits, withdrawals and transfers. Supported card opening, loss reporting and replacement, and filed business vouchers accurately.</p>
-        <div class="time-tags"><span>Bank Operations</span><span>Customer Service</span><span>Record Filing</span></div>
-      </div>
-      <div class="time-item reveal">
-        <div class="time-meta"><span class="time-date">2025.06 — 2025.08</span><span class="time-type">Final-year Internship · Yinchuan</span></div>
-        <h3 class="time-title">Yinchuan Guoan Notary Office <small>Deputy Director Assistant</small></h3>
-        <p class="time-desc">Joined the inventory, counting and liquidation of non-performing assets for CITIC Asset Management. Supported the director at bidding sites and handled daily office work.</p>
-        <p class="time-desc">Exposure to notarisation and legalisation of cross-border and commercial documents, and to the role notary work plays in transactions and asset disposal.</p>
-        <div class="time-tags"><span>Cross-border Notary</span><span>Asset Verification</span><span>On-site Support</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+<footer class="page-foot wrap">
+  <a class="foot-link" href="mailto:baoyitu@ln.hk">baoyitu@ln.hk</a>
+  <span class="foot-note">© 2026 Baoyi Tu · Designed & built with intention</span>
+</footer>
 
-<!-- ============ 项目 ============ -->
-<section id="projects">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker">04 / Selected works</span>
-      <h2 class="section-title">Selected <em>Work.</em></h2>
-      <p class="section-sub">Research, an interactive game and a 3D animation - three very different kinds of practice.</p>
-    </div>
-
-    <div class="projects-grid">
-      <!-- 项目 1：毕业论文 -->
-      <article class="project-card reveal">
-        <div class="project-body">
-          <div class="project-head">
-            <div><span class="kicker">Undergraduate Thesis · 2026</span><h3 class="project-title">Export Competitiveness of<br /><em>Ningxia Goji Berries</em></h3></div>
-            <div class="project-index">01</div>
-          </div>
-          <p class="project-desc">Analysed export performance, competitiveness indices and Porter's Diamond to identify the industry strengths, trade barriers and branding routes for Ningxia goji berries, with practical recommendations.</p>
-          <div class="research-strip">
-            <div class="research-cell"><b>Diamond Model</b><span>Competitiveness framework</span></div>
-            <div class="research-cell"><b>Trade Barriers</b><span>Identifying export constraints</span></div>
-            <div class="research-cell"><b>Brand Globalisation</b><span>Going-abroad strategies</span></div>
-          </div>
-          <div class="project-tags"><span>Export Trade</span><span>Competitiveness</span><span>Policy Research</span></div>
-        </div>
-      </article>
-
-      <!-- 项目 2：小游戏 -->
-      <article class="project-card reveal" style="--d:90ms">
-        <div class="project-body">
-          <div class="project-head">
-            <div><span class="kicker">Interactive Work · Game Dev</span><h3 class="project-title">Tide Runner · <em>Open Water Fishing</em></h3></div>
-            <div class="project-index">02</div>
-          </div>
-          <p class="project-desc">A first-person 3D fishing game. Step aboard the Tide Runner, cast into open water and wait for something big to bite. Play it right here below.</p>
-          <div class="game-layout">
-            <div class="game-window">
-              <div class="window-bar"><i></i><i></i><i></i><span>TIDE RUNNER / OPEN WATER · 01</span><a href="game/index.html" target="_blank" rel="noopener">Full screen ↗</a></div>
-              <div class="game-frame">
-                <div class="game-loading" id="gameLoading"><div><div class="spinner"></div>Heading out to sea...</div></div>
-                <iframe src="game/index.html" title="潮汐号海上垂钓小游戏" allow="fullscreen; autoplay; pointer-lock" loading="lazy" onload="this.previousElementSibling.style.display='none'"></iframe>
-              </div>
-            </div>
-            <div class="howto">
-              <h4>How to play</h4>
-              <ol>
-                <li><b>Cast your line</b>Click the cast button or press <span class="key">F</span> to send the line out.</li>
-                <li><b>Watch the water</b>Ripples gather around the float when a fish is closing in.</li>
-                <li><b>Reel it in</b>Hold <span class="key">SPACE</span> (or the button) to bring it up. The fish on the line shows how far you are.</li>
-                <li><b>Ease off</b>Reeling tightens the line. When the tension bar turns red, let go and wait a beat.</li>
-              </ol>
-              <div class="tech-line"><b>Built with</b> · Three.js / vanilla JS / WebGL · no build step</div>
-            </div>
-          </div>
-          <div class="project-tags" style="margin-top:24px"><span>3D Scene</span><span>Interaction</span><span>Game Mechanics</span><span>WebGL</span></div>
-        </div>
-      </article>
-
-      <!-- 项目 3：小鸭子动画 -->
-      <article class="project-card reveal" style="--d:160ms">
-        <div class="project-body">
-          <div class="project-head">
-            <div><span class="kicker">Referenced Work · 3D Animation</span><h3 class="project-title">Rubber Duck <em>in a Drink</em></h3></div>
-            <div class="project-index">03</div>
-          </div>
-          <p class="project-desc">A rubber duck floating in a drink. On the left is a little animation drawn in CSS; on the right is the referenced 3D model you can drag and turn.</p>
-          <div class="duck-layout">
-            <div class="duck-stage" aria-label="橡皮鸭在杯中漂浮的动画">
-              <span class="straw"></span>
-              <div class="glass">
-                <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
-                <div class="rubber-duck">
-                  <div class="duck-body"></div><div class="duck-head"></div><div class="duck-beak"></div><div class="duck-eye"></div><div class="duck-cheek"></div>
-                </div>
-              </div>
-              <span class="duck-caption">RUBBER DUCK · LOOP</span>
-            </div>
-            <div class="duck-info">
-              <h4>3D Model Preview</h4>
-              <p>Drag the model to see it from any angle. The little duck animation matches the warm palette and adds a lighter beat to the page.</p>
-              <div class="duck-embed">
-                <iframe title="Rubber Duck in a Drink - Sketchfab" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/3cb4cfaf1d284b9a9d9e156068899dc6/embed"></iframe>
-              </div>
-              <p class="credit"><a href="https://sketchfab.com/3d-models/rubber-duck-in-a-drink-3cb4cfaf1d284b9a9d9e156068899dc6" target="_blank" rel="nofollow">Rubber Duck in a Drink</a> by <a href="https://sketchfab.com/icebell" target="_blank" rel="nofollow">icebell</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow">Sketchfab</a></p>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 联系 ============ -->
-<section id="contact" class="contact">
-  <div class="wrap">
-    <div class="contact-inner">
-      <div class="reveal"><span class="kicker">05 / Contact</span><h2 class="contact-title">Let's talk about<br /><em>what's next.</em></h2><p class="contact-desc">If you're looking for someone careful, thorough and comfortable bridging business and practice, I'd love to hear from you.</p></div>
-      <div class="contact-links reveal" style="--d:120ms">
-        <div class="contact-card">
-          <span class="contact-icon">✉</span>
-          <div><b>Email</b><span>baoyitu@ln.hk</span></div>
-          <a class="copy-btn" href="mailto:baoyitu@ln.hk" style="margin-left:auto">Say hello →</a>
-        </div>
-        <div class="contact-card">
-          <span class="contact-icon">☎</span>
-          <div><b>Phone</b><span>+852 69501859</span></div>
-          <button class="copy-btn" type="button" data-copy="+852 69501859">Copy</button>
-        </div>
-      </div>
-    </div>
-    <footer class="footer">
-      <span>© 2026 BAOYI TU</span>
-      <span>DESIGNED &amp; BUILT WITH INTENTION</span>
-      <span>International Business · Data · Creative Practice</span>
-    </footer>
-  </div>
-</section>
-
-<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
-
-<script>
-(function(){
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* 滚动进度 / 导航状态 / 回到顶部 */
-  const progress = document.getElementById('progress');
-  const nav = document.getElementById('nav');
-  const toTop = document.getElementById('toTop');
-  let ticking = false;
-  function onScroll(){
-    const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
-    nav.classList.toggle('scrolled', y > 40);
-    toTop.classList.toggle('show', y > 600);
-    if(!reduce){
-      document.querySelectorAll('[data-parallax]').forEach(el=>{
-        const k = parseFloat(el.dataset.parallax || 0);
-        el.style.marginTop = (-y * k * 0.35) + 'px';
-      });
-    }
-    ticking = false;
-  }
-  window.addEventListener('scroll', ()=>{ if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
-  onScroll();
-  toTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}));
-
-  /* 移动端菜单 */
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinks = document.getElementById('navLinks');
-  menuBtn.addEventListener('click', ()=>{
-    const open = navLinks.classList.toggle('open');
-    menuBtn.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-  });
-  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
-    navLinks.classList.remove('open');
-    menuBtn.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded','false');
-  }));
-
-  /* 元素入场动画 */
-  const revealObserver = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
-  }, {threshold:0.14, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-
-  /* 技能条 */
-  const skillObserver = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.querySelectorAll('.skill').forEach((s,i)=>{
-          setTimeout(()=>{ s.querySelector('.skill-fill').style.width = s.dataset.value + '%'; }, reduce ? 0 : i*110);
-        });
-        skillObserver.unobserve(e.target);
-      }
-    });
-  }, {threshold:0.25});
-  document.querySelectorAll('.skills-layout').forEach(el=>skillObserver.observe(el));
-
-  /* 导航高亮 */
-  const sections = [...document.querySelectorAll('section[id], header[id]')];
-  const links = [...navLinks.querySelectorAll('a')];
-  const navObserver = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        const id = e.target.getAttribute('id');
-        links.forEach(a=>a.classList.toggle('active', a.getAttribute('href') === '#'+id));
-      }
-    });
-  }, {rootMargin:'-45% 0px -50% 0px'});
-  sections.forEach(s=>navObserver.observe(s));
-
-  /* 打印 */
-  document.getElementById('printBtn').addEventListener('click', ()=>window.print());
-
-  /* 复制手机号 */
-  document.querySelectorAll('[data-copy]').forEach(btn=>{
-    btn.addEventListener('click', async ()=>{
-      try{
-        await navigator.clipboard.writeText(btn.dataset.copy);
-        const old = btn.textContent; btn.textContent='Copied ✓';
-        setTimeout(()=>btn.textContent=old, 1600);
-      }catch(err){
-        const old = btn.textContent; btn.textContent='Select & copy';
-        setTimeout(()=>btn.textContent=old, 1600);
-      }
-    });
-  });
-})();
-</script>
+<script src="assets/shared.js"></script>
 </body>
 </html>
