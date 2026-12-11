@@ -18,15 +18,15 @@ import * as THREE from './three.module.js';
    ============================================================ */
 
 const FISH_TABLE = [
-  { name: '蓝鳍金枪鱼', art: 'tuna', photo: 'fish/tuna.webp', note: '远洋洄游的大型鲔鱼，背鳍与鳍条带亮黄色。', rarity: '深海来客', weight: 15, size: [0.8, 1.8], color: '#2f5f8c', accent: '#e6bc52' },
-  { name: '红鲷鱼', art: 'snapper', photo: 'fish/snapper.webp', note: '岩礁底层鱼类，体色鲜红，眼睛很大。', rarity: '常见鱼获', weight: 21, size: [0.25, 0.8], color: '#cf5b4a', accent: '#a8453a' },
-  { name: '黄尾鰤', art: 'yellowtail', photo: 'fish/yellowtail.webp', note: '温带洄游性，尾鳍与体侧线呈明黄色。', rarity: '常见鱼获', weight: 22, size: [0.4, 1.1], color: '#5f7f6e', accent: '#e8c24d' },
-  { name: '银鲭鱼', art: 'mackerel', photo: 'fish/mackerel.webp', note: '集群性上层鱼，背部有波浪状深色斑纹。', rarity: '常见鱼获', weight: 19, size: [0.2, 0.6], color: '#476c76', accent: '#7d9aa0' },
-  { name: '鬼头刀', art: 'dorado', photo: 'fish/dorado.webp', note: '暖水表层鱼，额头方钝，背鳍从头顶连到尾。', rarity: '少见鱼获', weight: 11, size: [0.8, 1.6], color: '#57a98a', accent: '#3f8f74', spot: '#2f6f8f' },
-  { name: '蝠鲼', art: 'manta', photo: 'fish/manta.webp', note: '翼展可达七米，滤食浮游生物，性情温和。', rarity: '稀有访客', weight: 5, size: [2.2, 4.5], color: '#405d6b', accent: '#334c58' },
-  { name: '双髻鲨', art: 'hammerhead', photo: 'fish/hammerhead.webp', note: '头部向两侧延伸成锤状，两眼位于锤端。', rarity: '稀有访客', weight: 3, size: [2.1, 4.2], color: '#5f7d7b', accent: '#4d6a68' },
-  { name: '大白鲨', art: 'greatwhite', photo: 'fish/greatwhite.webp', note: '大型掠食性鲨鱼，嗅觉与电感受器极灵敏。', rarity: '传奇鱼获', weight: 2.5, size: [3.5, 6.5], color: '#556b74', accent: '#475d66' },
-  { name: '蓝鲸', art: 'whale', photo: 'fish/whale.webp', note: '现存最大的动物，体长可超过三十米。', rarity: '海上传说', weight: 0.5, size: [8, 24], color: '#4a7d8a', accent: '#3d6a76' },
+  { name: '蓝鳍金枪鱼', art: 'tuna', photo: 'fish/tuna.webp', note: '远洋洄游的大型鲔鱼，背鳍与鳍条带亮黄色。', rarity: '深海来客', weight: 15, size: [0.8, 1.8], color: '#2f5f8c', accent: '#e6bc52', weather: ['clear', 'cloudy'] },
+  { name: '红鲷鱼', art: 'snapper', photo: 'fish/snapper.webp', note: '岩礁底层鱼类，体色鲜红，眼睛很大。', rarity: '常见鱼获', weight: 21, size: [0.25, 0.8], color: '#cf5b4a', accent: '#a8453a', weather: ['cloudy', 'fog'] },
+  { name: '黄尾鰤', art: 'yellowtail', photo: 'fish/yellowtail.webp', note: '温带洄游性，尾鳍与体侧线呈明黄色。', rarity: '常见鱼获', weight: 22, size: [0.4, 1.1], color: '#5f7f6e', accent: '#e8c24d', weather: ['clear', 'cloudy'] },
+  { name: '银鲭鱼', art: 'mackerel', photo: 'fish/mackerel.webp', note: '集群性上层鱼，背部有波浪状深色斑纹。', rarity: '常见鱼获', weight: 19, size: [0.2, 0.6], color: '#476c76', accent: '#7d9aa0', weather: ['cloudy', 'rain'] },
+  { name: '鬼头刀', art: 'dorado', photo: 'fish/dorado.webp', note: '暖水表层鱼，额头方钝，背鳍从头顶连到尾。', rarity: '少见鱼获', weight: 11, size: [0.8, 1.6], color: '#57a98a', accent: '#3f8f74', spot: '#2f6f8f', weather: ['clear'] },
+  { name: '蝠鲼', art: 'manta', photo: 'fish/manta.webp', note: '翼展可达七米，滤食浮游生物，性情温和。', rarity: '稀有访客', weight: 5, size: [2.2, 4.5], color: '#405d6b', accent: '#334c58', weather: ['clear', 'fog'] },
+  { name: '双髻鲨', art: 'hammerhead', photo: 'fish/hammerhead.webp', note: '头部向两侧延伸成锤状，两眼位于锤端。', rarity: '稀有访客', weight: 3, size: [2.1, 4.2], color: '#5f7d7b', accent: '#4d6a68', weather: ['rain', 'fog'] },
+  { name: '大白鲨', art: 'greatwhite', photo: 'fish/greatwhite.webp', note: '大型掠食性鲨鱼，嗅觉与电感受器极灵敏。', rarity: '传奇鱼获', weight: 2.5, size: [3.5, 6.5], color: '#556b74', accent: '#475d66', weather: ['rain', 'cloudy'] },
+  { name: '蓝鲸', art: 'whale', photo: 'fish/whale.webp', note: '现存最大的动物，体长可超过三十米。', rarity: '海上传说', weight: 0.5, size: [8, 24], color: '#4a7d8a', accent: '#3d6a76', weather: ['fog', 'rain'] },
 ];
 
 const SUN_DIR = new THREE.Vector3(-0.48, 0.34, -0.81).normalize();
@@ -40,6 +40,44 @@ const PALETTE = {
   shallow: '#4ea2a4',
   haze: '#c4d9d6',
 };
+
+// 四种天气：影响天空、雾、光，也影响鱼种池与咬钩间隔
+const WEATHERS = {
+  clear: {
+    name: '晴',
+    top: '#0f6288', mid: '#74bccd', horizon: '#dfe9d9', sun: '#fff6e0',
+    deep: '#14565f', shallow: '#4ea2a4', fog: '#c4d9d6',
+    cloud: 0.5, near: 120, far: 380, sunI: 2.5, hemiI: 1.55, exp: 1.06,
+    bite: [4200, 11000],
+    line: '日头很足，海面亮得发白。',
+  },
+  cloudy: {
+    name: '多云',
+    top: '#4a6d80', mid: '#9fb7bb', horizon: '#dde2d8', sun: '#f3ecdd',
+    deep: '#1b5560', shallow: '#5f9a9c', fog: '#c9d2ce',
+    cloud: 1.0, near: 95, far: 320, sunI: 1.5, hemiI: 1.75, exp: 1.02,
+    bite: [3800, 9500],
+    line: '云压得低，风里有股潮气。',
+  },
+  rain: {
+    name: '雨',
+    top: '#33495a', mid: '#7d919a', horizon: '#c2cbc7', sun: '#dfe3df',
+    deep: '#25505a', shallow: '#6a8f94', fog: '#b5c2c0',
+    cloud: 1.35, near: 70, far: 240, sunI: 0.9, hemiI: 1.9, exp: 0.96,
+    bite: [3000, 8000],
+    line: '雨点砸在甲板上，鱼反而活跃。',
+  },
+  fog: {
+    name: '雾',
+    top: '#8b9a95', mid: '#bcc7c1', horizon: '#dde2da', sun: '#ece7d8',
+    deep: '#3a666c', shallow: '#7fa5a5', fog: '#d8ded7',
+    cloud: 1.05, near: 22, far: 105, sunI: 1.05, hemiI: 2.05, exp: 1.0,
+    bite: [3600, 9500],
+    line: '雾贴着水面走，看不见远处。',
+  },
+};
+
+const WEATHER_DURATION = 80; // 秒
 
 // 搏鱼节奏参数（单位：每秒）
 const FIGHT = {
@@ -257,6 +295,7 @@ const skyUniforms = {
   uSunColor: { value: lin(PALETTE.sun) },
   uSunDir: { value: SUN_DIR.clone() },
   uTime: { value: 0 },
+  uCloud: { value: 0.55 },
 };
 
 const sky = new THREE.Mesh(
@@ -279,6 +318,7 @@ const sky = new THREE.Mesh(
       uniform vec3 uSunColor;
       uniform vec3 uSunDir;
       uniform float uTime;
+      uniform float uCloud;
       varying vec3 vDir;
 
       float hash(vec2 p) {
@@ -323,8 +363,9 @@ const sky = new THREE.Mesh(
         float y = max(dir.y, 0.0);
         vec2 cp = dir.xz / (y + 0.3) * 1.35 + vec2(uTime * 0.0045, uTime * 0.0012);
         float cloud = fbm(cp * 1.1);
-        cloud = smoothstep(0.44, 0.78, cloud) * smoothstep(0.02, 0.3, y) * (1.0 - smoothstep(0.45, 0.95, y) * 0.6);
-        col = mix(col, mix(vec3(0.97, 0.99, 1.0), uSunColor, 0.35), cloud * 0.5);
+        float lo = 0.44 - clamp(uCloud - 0.55, 0.0, 0.9) * 0.16;
+        cloud = smoothstep(lo, lo + 0.34, cloud) * smoothstep(0.02, 0.3, y) * (1.0 - smoothstep(0.45, 0.95, y) * 0.6);
+        col = mix(col, mix(vec3(0.97, 0.99, 1.0), uSunColor, 0.35), clamp(cloud * uCloud * 0.9, 0.0, 1.0));
 
         gl_FragColor = vec4(col, 1.0);
         #include <tonemapping_fragment>
@@ -890,6 +931,108 @@ scene.add(shadowGroup);
 
 sky.position.copy(camera.position);
 
+/* ---------- 3.11 天气 ---------- */
+
+const wState = { key: 'clear', timer: WEATHER_DURATION, cur: null, tgt: null };
+
+function weatherTarget(key) {
+  const w = WEATHERS[key];
+  return {
+    top: lin(w.top),
+    mid: lin(w.mid),
+    horizon: lin(w.horizon),
+    sun: lin(w.sun),
+    deep: lin(w.deep),
+    shallow: lin(w.shallow),
+    fog: lin(w.fog),
+    cloud: w.cloud,
+    near: w.near,
+    far: w.far,
+    sunI: w.sunI,
+    hemiI: w.hemiI,
+    exp: w.exp,
+  };
+}
+
+let weatherNoteTimer = 0;
+
+function announceWeather(key) {
+  const note = document.querySelector('#weather-note');
+  if (note) {
+    note.textContent = `天气 · ${WEATHERS[key].name}`;
+    note.classList.add('visible');
+    weatherNoteTimer = 3.2;
+  }
+}
+
+function setWeather(key, announce = true) {
+  wState.key = key;
+  wState.timer = WEATHER_DURATION;
+  wState.tgt = weatherTarget(key);
+  if (!wState.cur) wState.cur = weatherTarget(key);
+  const chip = document.querySelector('#weather-chip');
+  if (chip) chip.textContent = WEATHERS[key].name;
+  if (announce) announceWeather(key);
+}
+
+function stepWeather(dt) {
+  const cur = wState.cur;
+  const tgt = wState.tgt;
+  if (!cur || !tgt) return;
+  const k = Math.min(1, dt * 0.7);
+
+  cur.top.lerp(tgt.top, k);
+  cur.mid.lerp(tgt.mid, k);
+  cur.horizon.lerp(tgt.horizon, k);
+  cur.sun.lerp(tgt.sun, k);
+  cur.deep.lerp(tgt.deep, k);
+  cur.shallow.lerp(tgt.shallow, k);
+  cur.fog.lerp(tgt.fog, k);
+  cur.cloud += (tgt.cloud - cur.cloud) * k;
+  cur.near += (tgt.near - cur.near) * k;
+  cur.far += (tgt.far - cur.far) * k;
+  cur.sunI += (tgt.sunI - cur.sunI) * k;
+  cur.hemiI += (tgt.hemiI - cur.hemiI) * k;
+  cur.exp += (tgt.exp - cur.exp) * k;
+
+  skyUniforms.uTop.value.copy(cur.top);
+  skyUniforms.uMid.value.copy(cur.mid);
+  skyUniforms.uHorizon.value.copy(cur.horizon);
+  skyUniforms.uSunColor.value.copy(cur.sun);
+  skyUniforms.uCloud.value = cur.cloud;
+
+  waterUniforms.uDeep.value.copy(cur.deep);
+  waterUniforms.uShallow.value.copy(cur.shallow);
+  waterUniforms.uHorizon.value.copy(cur.horizon);
+  waterUniforms.uFogColor.value.copy(cur.fog);
+  waterUniforms.uFogNear.value = cur.near;
+  waterUniforms.uFogFar.value = cur.far;
+
+  scene.fog.color.copy(cur.fog);
+  scene.fog.near = cur.near;
+  scene.fog.far = cur.far;
+
+  sunLight.intensity = cur.sunI;
+  hemi.intensity = cur.hemiI;
+  renderer.toneMappingExposure = cur.exp;
+
+  if (weatherNoteTimer > 0) {
+    weatherNoteTimer -= dt;
+    if (weatherNoteTimer <= 0) {
+      const note = document.querySelector('#weather-note');
+      if (note) note.classList.remove('visible');
+    }
+  }
+
+  wState.timer -= dt;
+  if (wState.timer <= 0) {
+    const others = Object.keys(WEATHERS).filter((k2) => k2 !== wState.key);
+    setWeather(pick(others));
+  }
+}
+
+setWeather('clear', false);
+
 /* ============================================================
    4. 状态机
    ============================================================ */
@@ -1206,13 +1349,16 @@ function fishArt(fish) {
 }
 
 function pickFish() {
-  const total = FISH_TABLE.reduce((sum, f) => sum + f.weight, 0);
+  // 只在当前天气出没的鱼里抽；万一某种天气没有鱼，就退回全表
+  const pool = FISH_TABLE.filter((f) => f.weather.includes(wState.key));
+  const list = pool.length ? pool : FISH_TABLE;
+  const total = list.reduce((sum, f) => sum + f.weight, 0);
   let roll = Math.random() * total;
-  for (const f of FISH_TABLE) {
+  for (const f of list) {
     roll -= f.weight;
     if (roll <= 0) return f;
   }
-  return FISH_TABLE[0];
+  return list[0];
 }
 
 /* ---------- 输入 ---------- */
@@ -1425,6 +1571,9 @@ function buildDex() {
       <div class="dex-photo"><img src="${f.photo}" alt="${f.name}" loading="lazy" decoding="async"></div>
       <h3>${f.name}</h3>
       <p class="dex-note">${f.note}</p>
+      <p class="dex-weather">出没 ${f.weather.map((w) => WEATHERS[w].name).join(' / ')}${
+        f.weather.includes(wState.key) ? '<span class="dex-now">此刻</span>' : ''
+      }</p>
       <div class="dex-meta"><span class="dex-rarity">${f.rarity}</span>${best}</div>
       <p class="dex-credit" data-art="${f.art}"></p>
     </article>`;
@@ -1547,6 +1696,7 @@ function frame(now) {
   camera.position.y = 3.0 + Math.sin(t * 0.8) * 0.02;
   camera.lookAt(0.15 + input.yaw * 14, 1.02 + input.pitch * 12, -12);
 
+  if (!state.paused) stepWeather(dt);
   input.reeling = state.paused ? false : input.space || input.pointerReel;
   if (!state.paused) updateFishing(dt, t);
   updateRipples(t);
@@ -1589,7 +1739,8 @@ function updateFishing(dt, t) {
     bobberPos.y += Math.sin(k * Math.PI) * 2.4;
     if (k >= 1) {
       state.mode = 'waiting';
-      state.nextBite = performance.now() + rand(4200, 11000);
+      const biteRange = WEATHERS[wState.key].bite;
+      state.nextBite = performance.now() + rand(biteRange[0], biteRange[1]);
       burstSplash(state.target.x, state.target.z, 0.7);
       audio.splash(0.55);
       syncHud();
@@ -1758,4 +1909,8 @@ window.tideGame = {
   records,
   fish: FISH_TABLE,
   art: fishArt,
+  setWeather,
+  weather: () => wState.key,
+  pick: pickFish,
+  advanceWeather: (sec) => { wState.timer -= sec; },
 };

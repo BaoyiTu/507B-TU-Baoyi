@@ -29,6 +29,7 @@
         </a>
 
         <div class="top-actions">
+          <span class="weather-chip" id="weather-chip">晴</span>
           <div class="tally">
             <strong id="catch-count">00</strong>
             <span>尾</span>
@@ -45,6 +46,8 @@
           </button>
         </div>
       </header>
+
+      <div class="weather-note" id="weather-note" aria-live="polite"></div>
 
       <section class="bite-alert" id="bite-alert" aria-live="assertive">
         <div class="alert-text">
@@ -109,7 +112,7 @@
             <li><b>收线</b><span>按住 <kbd>空格</kbd>，或按住按钮</span></li>
             <li><b>松手</b><span>张力条发红就松开，缓一缓再收</span></li>
           </ol>
-          <p class="howto-note">钓上来的鱼会记进这条船的纪录，关掉网页也还在。</p>
+          <p class="howto-note">天气每隔一阵会换，不同的鱼只在特定的天气出没。钓上来的鱼会记进这条船的纪录，关掉网页也还在。</p>
           <button class="howto-start" type="button" data-close id="howto-start">开始垂钓</button>
         </div>
       </div>
