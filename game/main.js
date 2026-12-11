@@ -218,9 +218,12 @@ class SeaAudio {
   }
 
   bite() {
-    this.tone({ freq: 720, dur: 0.16, type: 'sine', gain: 0.1 });
-    this.tone({ freq: 1080, dur: 0.2, type: 'sine', gain: 0.07, delay: 0.09 });
-    this.noise({ dur: 0.18, freq: 600, q: 1.4, gain: 0.1 });
+    // 一记闷响 + 一记高音「叮」+ 鱼线被扯走的嘶声 + 水花
+    this.tone({ freq: 150, dur: 0.22, type: 'sine', gain: 0.2, slideTo: 78 });
+    this.tone({ freq: 900, dur: 0.1, type: 'triangle', gain: 0.14 });
+    this.tone({ freq: 1340, dur: 0.18, type: 'sine', gain: 0.1, delay: 0.06 });
+    this.noise({ dur: 0.3, freq: 2400, q: 1.8, gain: 0.14, sweepTo: 900 });
+    this.splash(0.7);
   }
 
   reelTick() {
@@ -1051,6 +1054,8 @@ const state = {
   lastCatch: null,
   caughtT: 0,
   paused: false,
+  kick: 0,
+  flash: 0,
 };
 
 const input = {
@@ -1144,7 +1149,13 @@ function startFight() {
   state.tension = 12;
   state.struggleT = 0;
   state.struggleCd = rand(0.9, 1.7);
+  state.kick = 1;
+
   audio.bite();
+  burstSplash(bobber.position.x, bobber.position.z, 0.9, 40);
+
+  state.flash = 1;
+
   syncHud();
 }
 
@@ -1693,8 +1704,19 @@ function frame(now) {
   // 视角（带阻尼）
   input.yaw += (input.targetYaw - input.yaw) * Math.min(1, dt * 6);
   input.pitch += (input.targetPitch - input.pitch) * Math.min(1, dt * 6);
-  camera.position.y = 3.0 + Math.sin(t * 0.8) * 0.02;
+  if (state.flash > 0) {
+    state.flash = Math.max(0, state.flash - dt * 0.75);
+    const flashEl = document.querySelector('#bite-flash');
+    if (flashEl) flashEl.style.opacity = String(state.flash * state.flash);
+  }
+
+  state.kick = Math.max(0, state.kick - dt * 1.7);
+  const kick = state.kick * state.kick;
+  camera.position.x = 0.25 + Math.sin(t * 62) * kick * 0.06;
+  camera.position.y = 3.0 + Math.sin(t * 0.8) * 0.02 + Math.cos(t * 74) * kick * 0.05;
   camera.lookAt(0.15 + input.yaw * 14, 1.02 + input.pitch * 12, -12);
+
+  updateBiteMarker();
 
   if (!state.paused) stepWeather(dt);
   input.reeling = state.paused ? false : input.space || input.pointerReel;
@@ -1723,6 +1745,25 @@ if (debugState) {
     }
   }, 700);
 }
+}
+
+const markerEl = document.querySelector('#bite-marker');
+const projectV = new THREE.Vector3();
+
+function updateBiteMarker() {
+  if (!markerEl) return;
+  const show = state.mode === 'fighting';
+  markerEl.classList.toggle('visible', show);
+  if (!show) return;
+  projectV.copy(bobber.position).project(camera);
+  if (projectV.z > 1) {
+    markerEl.classList.remove('visible');
+    return;
+  }
+  const x = (projectV.x * 0.5 + 0.5) * window.innerWidth;
+  const y = (-projectV.y * 0.5 + 0.5) * window.innerHeight;
+  markerEl.style.left = `${x}px`;
+  markerEl.style.top = `${y}px`;
 }
 
 function updateFishing(dt, t) {
