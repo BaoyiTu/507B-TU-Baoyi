@@ -301,7 +301,7 @@ body.is-fighting .tension-wrap {
   height: 52px;
   padding: 0 28px;
   border: 1px solid rgba(255, 248, 229, 0.9);
-  border-radius: 2px;
+  border-radius: 14px;
   background: #f1e6cd;
   color: var(--ink);
   font-family: var(--sans);
@@ -479,6 +479,7 @@ body.is-fighting .tension-wrap {
   min-width: 236px;
   padding: 15px 18px;
   border-left: 2px solid var(--coral);
+  border-radius: 14px;
   background: rgba(246, 240, 224, 0.97);
   color: #1c3f41;
   opacity: 0;
@@ -599,7 +600,7 @@ body.is-fighting .tension-wrap {
   position: relative;
   width: min(400px, 100%);
   padding: 34px 34px 28px;
-  border-radius: 2px;
+  border-radius: 18px;
   background: #f7f1e2;
   color: #1d3b3c;
   box-shadow: 0 30px 80px rgba(6, 26, 28, 0.4);
@@ -654,9 +655,9 @@ body.is-fighting .tension-wrap {
 
 .howto-card kbd {
   margin: 0 2px;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border: 1px solid rgba(29, 59, 60, 0.24);
-  border-radius: 2px;
+  border-radius: 5px;
   font-family: var(--sans);
   font-size: 10.5px;
   color: #334d4a;
@@ -675,7 +676,7 @@ body.is-fighting .tension-wrap {
   width: 100%;
   height: 46px;
   border: 1px solid #17383a;
-  border-radius: 2px;
+  border-radius: 12px;
   background: #17383a;
   color: #f7f1e2;
   font-family: var(--sans);
