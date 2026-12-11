@@ -1393,7 +1393,6 @@ const SEEN_KEY = 'tide-runner.seen-howto.v1';
 function openHowto() {
   howto.hidden = false;
   state.paused = true;
-  document.querySelector('#howto-start').focus({ preventScroll: true });
 }
 
 function closeHowto() {
