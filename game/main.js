@@ -18,15 +18,15 @@ import * as THREE from './three.module.js';
    ============================================================ */
 
 const FISH_TABLE = [
-  { name: '蓝鳍金枪鱼', emoji: '🐟', rarity: '深海来客', weight: 15, size: [0.8, 1.8], color: '#327a82' },
-  { name: '红鲷鱼', emoji: '🐠', rarity: '常见鱼获', weight: 21, size: [0.25, 0.8], color: '#d77751' },
-  { name: '黄尾鰤', emoji: '🐟', rarity: '常见鱼获', weight: 22, size: [0.4, 1.1], color: '#c49a42' },
-  { name: '银鲭鱼', emoji: '🐟', rarity: '常见鱼获', weight: 19, size: [0.2, 0.6], color: '#8ca7a0' },
-  { name: '鬼头刀', emoji: '🐠', rarity: '少见鱼获', weight: 11, size: [0.8, 1.6], color: '#53a988' },
-  { name: '蝠鲼', emoji: '🦈', rarity: '稀有访客', weight: 5, size: [2.2, 4.5], color: '#485f69' },
-  { name: '双髻鲨', emoji: '🦈', rarity: '稀有访客', weight: 3, size: [2.1, 4.2], color: '#68767a' },
-  { name: '大白鲨', emoji: '🦈', rarity: '传奇鱼获', weight: 2.5, size: [3.5, 6.5], color: '#65777b' },
-  { name: '蓝鲸', emoji: '🐋', rarity: '海上传说', weight: 0.5, size: [8, 24], color: '#527b83' },
+  { name: '蓝鳍金枪鱼', kind: 'fish', rarity: '深海来客', weight: 15, size: [0.8, 1.8], color: '#327a82' },
+  { name: '红鲷鱼', kind: 'fish', rarity: '常见鱼获', weight: 21, size: [0.25, 0.8], color: '#d77751' },
+  { name: '黄尾鰤', kind: 'fish', rarity: '常见鱼获', weight: 22, size: [0.4, 1.1], color: '#c49a42' },
+  { name: '银鲭鱼', kind: 'fish', rarity: '常见鱼获', weight: 19, size: [0.2, 0.6], color: '#8ca7a0' },
+  { name: '鬼头刀', kind: 'fish', rarity: '少见鱼获', weight: 11, size: [0.8, 1.6], color: '#53a988' },
+  { name: '蝠鲼', kind: 'ray', rarity: '稀有访客', weight: 5, size: [2.2, 4.5], color: '#485f69' },
+  { name: '双髻鲨', kind: 'shark', rarity: '稀有访客', weight: 3, size: [2.1, 4.2], color: '#68767a' },
+  { name: '大白鲨', kind: 'shark', rarity: '传奇鱼获', weight: 2.5, size: [3.5, 6.5], color: '#65777b' },
+  { name: '蓝鲸', kind: 'whale', rarity: '海上传说', weight: 0.5, size: [8, 24], color: '#527b83' },
 ];
 
 const SUN_DIR = new THREE.Vector3(-0.48, 0.34, -0.81).normalize();
@@ -1024,7 +1024,7 @@ function landFish() {
 
   el.count.textContent = String(state.catches).padStart(2, '0');
   el.toast.innerHTML = `
-    <span class="toast-fish">${fish.emoji}</span>
+    <span class="toast-art">${fishArt(fish)}</span>
     <span>
       <small>${fish.rarity}</small>
       <strong>${fish.name}</strong>
@@ -1053,6 +1053,51 @@ function escapeFish(reason) {
   el.statusTitle.textContent = reason === 'snap' ? '线断了' : '它挣脱了鱼钩';
   el.statusCopy.textContent =
     reason === 'snap' ? '张力太大，下次记得松手。' : '没关系，耐心等下一次咬钩。';
+}
+
+/**
+ * 卡通鱼插画：四种体型（普通鱼 / 鲨鱼 / 蝠鲼 / 鲸），按鱼种颜色上色。
+ * 统一 viewBox 0 0 72 44，奶油色腹部 + 一只白眼球，和界面同一套画风。
+ */
+function fishArt(fish) {
+  const c = fish.color;
+  const eye = (x, y) =>
+    `<circle cx="${x}" cy="${y}" r="3.4" fill="#fdf6e8"/><circle cx="${x + 1.3}" cy="${y}" r="1.7" fill="#1d3436"/>`;
+
+  const shapes = {
+    fish: `
+      <path d="M20 22 4 10l4 12-4 12z" fill="${c}" opacity=".9"/>
+      <path d="M18 22C22 13 31 9 42 9c12 0 21 6 23 13-2 7-11 13-23 13-11 0-20-4-24-13z" fill="${c}"/>
+      <path d="M40 9c3-6 9-7 12-3-5 0-9 1-12 3z" fill="${c}" opacity=".7"/>
+      <path d="M26 30c8 4 18 4 26 2-6 3-14 4-20 2-3-1-5-2-6-4z" fill="#fff" opacity=".32"/>
+      <path d="M53 26c2 1 3 1 5 0" stroke="${c}" stroke-width="1.5" stroke-linecap="round" opacity=".55" fill="none"/>
+      ${eye(55, 19)}`,
+    shark: `
+      <path d="M13 24 0 9c5 7 7 11 7 15s-2 8-7 15z" fill="${c}" opacity=".92"/>
+      <path d="M12 24c5-10 17-15 31-15 13 0 22 6 26 15-4 8-14 12-26 12-13 0-25-4-31-12z" fill="${c}"/>
+      <path d="M39 10c2-7 7-9 11-5-5 1-8 2-11 5z" fill="${c}" opacity=".75"/>
+      <path d="M34 32c-4 6-6 9-8 11 6-1 11-5 14-9z" fill="${c}" opacity=".8"/>
+      <path d="M20 32c8 3 18 3 26 1-6 3-14 4-19 2-3-1-5-2-7-3z" fill="#fff" opacity=".26"/>
+      <path d="M24 20v6M28 19v7M32 18v8" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".3"/>
+      ${eye(55, 20)}`,
+    ray: `
+      <path d="M12 22C8 22 4 23 1 25" stroke="${c}" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <path d="M68 22C58 12 44 8 30 10 22 11 16 14 11 18 8 20 5 21 2 22c3 1 6 2 9 4 5 4 11 7 19 8 14 2 28-2 38-12z" fill="${c}"/>
+      <path d="M20 26c6 3 14 4 22 2-4 3-10 4-15 3-3-1-5-2-7-5z" fill="#fff" opacity=".2"/>
+      <path d="M52 26c3 1 6 1 8 0" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".35" fill="none"/>
+      ${eye(56, 19)}`,
+    whale: `
+      <path d="M8 22 0 13c3 4 4 7 4 9s-1 5-4 9z" fill="${c}" opacity=".9"/>
+      <path d="M8 22C8 13 19 8 31 8c16 0 29 6 37 14-8 8-21 14-37 14-12 0-23-5-23-14z" fill="${c}"/>
+      <path d="M47 9c2-5 7-5 9-1-4 0-7 0-9 1z" fill="${c}" opacity=".7"/>
+      <path d="M14 30c11 4 23 4 33 0-6 4-13 6-19 6-7 0-11-2-14-6z" fill="#fff" opacity=".26"/>
+      <path d="M22 28c4 2 8 3 12 3M24 32c3 1 6 1 9 1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".25" fill="none"/>
+      ${eye(58, 20)}`,
+  };
+
+  return `<svg class="catch-svg" viewBox="0 0 72 44" role="img" aria-label="${fish.name}">${
+    shapes[fish.kind] || shapes.fish
+  }</svg>`;
 }
 
 function pickFish() {
@@ -1535,4 +1580,6 @@ window.tideGame = {
   fight: startFight,
   cancel: cancelCast,
   records,
+  fish: FISH_TABLE,
+  art: fishArt,
 };
