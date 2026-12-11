@@ -119,26 +119,5 @@
         </div>
       </div>
     </div>
-    <script>
-      // 直接双击打开（file://）时，浏览器不允许加载 ES module，
-      // 这里给一句人话提示，而不是让玩家对着空海发呆。
-      if (location.protocol === 'file:') {
-        window.addEventListener('DOMContentLoaded', function () {
-          var box = document.createElement('div');
-          box.className = 'file-warning';
-          box.innerHTML =
-            '<div class="file-warning__card">' +
-            '<h2>需要用本地服务器打开</h2>' +
-            '<p>浏览器的安全策略不允许 <code>file://</code> 页面加载 ES module，' +
-            '所以鱼竿、海面和按钮都不会启动。</p>' +
-            '<p>在这个文件夹里执行：</p>' +
-            '<pre>python3 -m http.server 8080</pre>' +
-            '<p>然后访问 <code>http://localhost:8080</code>；' +
-            '或者双击同目录下的 <code>preview.command</code>。</p>' +
-            '</div>';
-          document.body.appendChild(box);
-        });
-      }
-    </script>
   </body>
 </html>
