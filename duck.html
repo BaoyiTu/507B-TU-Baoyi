@@ -9,6 +9,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/shared.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./game/three.module.js",
+    "three/addons/": "./assets/vendor/"
+  }
+}
+</script>
+<style>
+  .model-canvas{position:relative;aspect-ratio:16/10;min-height:320px;background:radial-gradient(72% 64% at 50% 30%,#fff8f4 0%,#ffecef 48%,#f6d8c8 100%)}
+  .model-canvas canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+  .model-canvas canvas:active{cursor:grabbing}
+  .model-loading{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;letter-spacing:.18em;color:var(--muted);transition:opacity .4s;pointer-events:none}
+  .model-loading.is-done{opacity:0}
+  .model-hint{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  .model-note{font-size:12.5px;line-height:1.9;color:var(--muted);margin:0;max-width:720px}
+  @media (max-width:760px){.model-canvas{aspect-ratio:1/1;min-height:280px}}
+</style>
 </head>
 <body class="is-covered">
 
@@ -59,6 +77,23 @@
   </div>
 </section>
 
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Another 3D study · AI-generated</span>
+      <h2 class="block-title" style="font-size:clamp(24px,3vw,34px)">A little angel, <em>in the round.</em></h2>
+      <div class="stage">
+        <div class="stage-bar"><i></i><i></i><i></i><span>LITTLE ANGEL / HUNYUAN 3D · 04</span></div>
+        <div class="model-canvas" id="angel-canvas">
+          <div class="model-loading" id="angel-loading">LOADING THE MODEL…</div>
+        </div>
+      </div>
+      <p class="model-hint">Drag to turn it · it keeps turning on its own</p>
+      <p class="model-note">Generated in Tencent Hunyuan 3D Studio and rebuilt for the web: one mesh, 50,000 triangles, three 4K maps downscaled to 1K — 23 MB down to 1.4 MB. It floats and turns on its own; grab it and it follows your hand.</p>
+    </div>
+  </div>
+</section>
+
 <section class="block" style="padding-top:0" id="process">
   <div class="wrap">
     <span class="kicker reveal">Design process</span>
@@ -87,6 +122,107 @@
   <span class="foot-note">Work 03 / 03</span>
 </footer>
 
+<script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+  const host = document.querySelector('#angel-canvas');
+  const loading = document.querySelector('#angel-loading');
+  if (host) {
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setSize(host.clientWidth, host.clientHeight);
+    host.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, host.clientWidth / host.clientHeight, 0.01, 100);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xa8b9b4, 1.4));
+    const key = new THREE.DirectionalLight(0xfff2dc, 2.8);
+    key.position.set(2.4, 3.4, 3.2);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xcfe2ff, 1.0);
+    fill.position.set(-3.2, 1.2, 1.6);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffd9e2, 1.4);
+    rim.position.set(-1.4, 2.2, -3.4);
+    scene.add(rim);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.enablePan = false;
+    controls.minDistance = 1.2;
+    controls.maxDistance = 6;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.9;
+
+    let holder = null;
+    let baseY = 0;
+    let idleTimer = 0;
+
+    new GLTFLoader().load('assets/models/angel.glb', (gltf) => {
+      const root = gltf.scene;
+      scene.add(root);
+
+      const box = new THREE.Box3().setFromObject(root);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      root.position.sub(center);
+      baseY = root.position.y;
+
+      const height = size.y;
+      const dist = height / (2 * Math.tan((camera.fov * Math.PI) / 360)) * 1.5;
+      camera.position.set(dist * 0.3, height * 0.2, dist * 0.95);
+      controls.target.set(0, 0.05, 0);
+      controls.update();
+
+      holder = root;
+      loading.classList.add('is-done');
+    }, undefined, () => {
+      loading.textContent = 'MODEL FAILED TO LOAD';
+    });
+
+    renderer.domElement.addEventListener('pointerdown', () => {
+      controls.autoRotate = false;
+      idleTimer = 0;
+    });
+    renderer.domElement.addEventListener('pointerup', () => {
+      idleTimer = 3;
+    });
+
+    const clock = new THREE.Clock();
+    renderer.setAnimationLoop(() => {
+      const dt = clock.getDelta();
+      const t = clock.elapsedTime;
+
+      if (idleTimer > 0) {
+        idleTimer -= dt;
+        if (idleTimer <= 0) controls.autoRotate = true;
+      }
+
+      if (holder) {
+        holder.position.y = baseY + Math.sin(t * 1.1) * 0.02;
+        holder.rotation.z = Math.sin(t * 0.7) * 0.02;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    });
+
+    addEventListener('resize', () => {
+      const w = host.clientWidth;
+      const h = host.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+  }
+</script>
 <script src="assets/shared.js"></script>
 </body>
 </html>
