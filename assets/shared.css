@@ -171,7 +171,7 @@ body.is-covered .curtain__mark{opacity:1;transform:translate(-50%,-50%) scale(1)
 @keyframes rise{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-150px);opacity:0}}
 .rubber-duck{position:absolute;z-index:4;top:20%;left:50%;width:104px;height:104px;transform:translateX(-50%);animation:duckbob 3.2s ease-in-out infinite}
 @keyframes duckbob{0%,100%{transform:translate(-50%,0) rotate(-3deg)}50%{transform:translate(-50%,-11px) rotate(3deg)}}
-.duck-body{position:absolute;bottom:6px;left:10px;width:84px;height:50px;border-radius:52% 48% 46% 54%;background:radial-gradient(circle at 35% 28%,#f8ce85,var(--amber) 72%);box-shadow:inset -6px -8px 12px rgba(115,64,37,.12)}
+.duck-body{position:absolute;bottom:6px;left:10px;width:84px;height:50px;border-radius:52% 48% 46% 54%;background:radial-gradient(circle at 35% 28%,#f8ce85,var(--amber) 72%)}
 .duck-body::after{content:"";position:absolute;right:-14px;bottom:26px;width:22px;height:16px;border-radius:60% 20% 60% 40%;background:var(--amber);transform:rotate(-18deg)}
 .duck-head{position:absolute;top:4px;left:22px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f8cf8b,var(--amber) 72%)}
 .duck-beak{position:absolute;top:29px;left:-2px;width:26px;height:12px;border-radius:7px 2px 2px 7px;background:linear-gradient(180deg,#f9a2a8,var(--p400));box-shadow:inset 0 -3px 0 rgba(224,122,144,.4);transform:rotate(-4deg)}
